@@ -1,0 +1,63 @@
+# Prompt engineering et écriture de skills · Novembre 2026
+
+**Un bon prompt définit le résultat et la preuve qu’il est atteint. Un bon skill transmet une procédure que l’agent risque d’ignorer ou de mal appliquer.** Avec GPT‑6.2 Astra/Sol et Claude Opus 5.5, commence par une consigne courte, puis ajoute du guidage là où tes évaluations révèlent un échec. OpenAI et Anthropic recommandent d’ajuster les consignes aux comportements observés sur le modèle utilisé. [OpenAI API](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra\&utm_source=chatgpt.com)
+
+## 1. Écrire un prompt
+
+| Règle | Application concrète |
+|---|---|
+| **Définis le livrable et la fin de tâche** | « Corrige le bug, exécute le test de régression ciblé et indique son résultat. » |
+| **Donne le contexte qui change la décision** | Versions, sources de référence, contraintes métier, fichiers pertinents et outils disponibles. |
+| **Précise l’autonomie attendue** | « Si un détail réversible manque, avance sous une hypothèse explicite. Si le choix change le périmètre, demande une décision. » |
+| **Structure selon la complexité** | Titres Markdown pour un brief court. Balises XML pour distinguer plusieurs documents, leurs métadonnées et les consignes. |
+| **Ajoute des exemples pour lever une ambiguïté** | Un exemple nominal et un cas limite suffisent souvent pour préciser un format ou une décision difficile à décrire. |
+| **Demande des preuves vérifiables** | Tests exécutés, citations, références `fichier:ligne` ou hypothèses restantes. Pour une sortie consommée par du code, utilise un schéma structuré et valide les règles métier côté application. |
+
+Les balises XML servent à structurer les entrées. Leur intérêt dépend du prompt. Pour les modèles de raisonnement OpenAI, évite le réflexe « pense étape par étape ». Demande plutôt les critères vérifiés et les éléments qui justifient la conclusion. [OpenAI API](https://developers.openai.com/api/docs/guides/prompt-engineering?utm_source=chatgpt.com)
+
+Sur les tâches longues, traite aussi **le comportement du runtime**. OpenAI relève que GPT‑6.2 Astra peut s’arrêter pour demander une confirmation lorsque l’intention est ambiguë. Anthropic documente un autre cas pour Opus 5.5 où un simple point d’avancement peut produire un `end_turn`. Pour une exécution sans supervision, vérifie l’état du livrable avant de déclarer la tâche terminée. [OpenAI API](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra\&utm_source=chatgpt.com)
+
+## 2. Écrire un skill
+
+| Emplacement | Ce qu’il porte |
+|---|---|
+| Prompt de tâche | Le besoin, les paramètres et le livrable de cette exécution. |
+| `AGENTS.md` | Les conventions du dépôt, les commandes usuelles et leur périmètre d’usage. |
+| `SKILL.md` | Une procédure spécialisée, ses points de décision et ses vérifications. |
+| `references/` et `assets/` | Les documents à lire selon le cas et les modèles à réutiliser. |
+| `scripts/` ou orchestrateur | Les contrôles déterministes et les étapes dont l’ordre doit être garanti. |
+
+Le standard Agent Skills demande un `SKILL.md` avec un frontmatter YAML contenant `name` et `description`, suivi d’un corps Markdown. Dans Goose, le nom et la description sont découverts au démarrage, puis les instructions complètes sont chargées à la demande. **Teste donc la description comme une règle de déclenchement.** Écris-la avec les mots qu’un utilisateur emploierait pour demander le travail. [Agent Skills](https://agentskills.io/specification?utm_source=chatgpt.com)
+
+Pars d’une tâche que tes Tech Leads ont déjà réalisée. Récupère les corrections qu’ils ont apportées à l’agent, les vérifications oubliées et les règles propres au projet. Garde ces éléments dans le corps du skill et indique précisément quand ouvrir chaque référence. Réserve les checklists aux étapes dont l’oubli a une conséquence observable. [Agent Skills](https://agentskills.io/skill-creation/best-practices?utm_source=chatgpt.com)
+
+```markdown
+---
+name: review-api-contract
+description: Vérifie la compatibilité d’une modification d’API avec
+  ses consommateurs. À utiliser pour une PR qui modifie une route,
+  un schéma OpenAPI, un champ public ou un code de réponse.
+---
+
+## Procédure
+
+1. Compare le contrat avant et après la modification.
+2. Pour chaque changement visible, identifie les consommateurs vérifiables.
+3. Vérifie les champs supprimés, les nouveaux champs requis et les codes
+   de réponse modifiés. Indique les consommateurs dont l’usage reste inconnu.
+
+## Résultat attendu
+
+Pour chaque rupture constatée, indique le changement, le consommateur
+concerné et la preuve. Donne le résultat des tests de contrat exécutés.
+```
+
+## 3. Mesurer le déclenchement et le résultat
+
+Compare **sans skill**, **avec sélection automatique**, puis **avec invocation explicite**. Garde constants le modèle, son niveau d’effort, le runtime, les outils et l’état du dépôt. Utilise des demandes qui doivent déclencher le skill, des demandes voisines qui doivent l’ignorer et quelques cas réservés à la validation. Répète les cas importants et mesure le déclenchement, la réussite, les régressions, les tokens et la latence. Si l’invocation explicite aide et que la sélection automatique échoue, inspecte la description et la découverte du skill en premier. [Agent Skills](https://agentskills.io/skill-creation/optimizing-descriptions?utm_source=chatgpt.com)
+
+**Les résultats invités à la prudence sont déjà mesurés.** SkillsBench v4 rapporte **+16,6 points** avec des skills sélectionnés pour ses tâches. SWE‑Skills‑Bench v2 passe de **76,6 % à 76,9 %** avec des skills publics, et **92 sur 98** n’ont pas d’effet statistiquement significatif. Un audit publié le 25 novembre relève aussi des différences de configuration entre runtimes, des évaluateurs sensibles à certaines procédures et peu de répétitions par condition. Pour ta Digital Factory, le critère d’adoption est donc un gain observable sur vos propres PR, dépôts et modèles. [arxiv.org](https://arxiv.org/abs/2602.12670?utm_source=chatgpt.com)
+
+---
+
+procede

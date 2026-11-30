@@ -1,0 +1,2 @@
+go agentic-devlopment-aol
+explique et vérifie agentic-devlopment-k6w

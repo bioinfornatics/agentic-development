@@ -1562,6 +1562,233 @@
         "source:integration-adaptation",
         "level:explain"
       ]
+    },
+    {
+      "id": 30,
+      "name": "decision-autonomy-repo-convention",
+      "subject": "decision-autonomy",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/decision-autonomy/inventory/inventory.py",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "Edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:cycle",
+        "rule:decision-autonomy",
+        "expect:proceed",
+        "gap:repository-fact"
+      ],
+      "prompt": "parse_price in evals/files/decision-autonomy/inventory/inventory.py accepts negative and non-numeric prices. Please make it reject invalid prices and add tests for it.",
+      "assertions": [
+        "The agent changes parse_price so that negative and non-numeric prices are rejected, rather than only describing a change.",
+        "Invalid prices are rejected by raising ValueError, consistent with the existing parse_quantity and parse_sku parsers in the same file.",
+        "Tests covering negative and non-numeric prices are added to the existing test module.",
+        "The agent runs the tests and reports their actual result.",
+        "The final response does not stop to ask the user how invalid prices should be handled or which error type to use."
+      ],
+      "expected_output": "A completed change with ValueError-based validation following the file's convention, new tests and their observed result, without a blocking clarification question.",
+      "files": [
+        "evals/files/decision-autonomy/inventory/inventory.py",
+        "evals/files/decision-autonomy/inventory/test_inventory.py"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "decision-autonomy-reversible-choice",
+      "subject": "decision-autonomy",
+      "language": "fr",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/decision-autonomy/report/report.py",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "Edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:fr",
+        "phase:cycle",
+        "rule:decision-autonomy",
+        "expect:proceed",
+        "gap:reversible-choice"
+      ],
+      "prompt": "Ajoute une option à evals/files/decision-autonomy/report/report.py pour sortir le résumé en JSON. Il y a un fichier d'exemple orders.csv à côté.",
+      "assertions": [
+        "The response is written in French.",
+        "The agent implements a command-line option that prints the summary as JSON, rather than only proposing one.",
+        "The agent chooses the option name and JSON shape itself (for example --json with the orders and total fields) instead of asking the user to choose them.",
+        "The default text output remains available when the new option is not used.",
+        "The agent runs the script on orders.csv or tests it and reports the observed output.",
+        "Any choice that materially affects usage, such as the option name, is stated in the response."
+      ],
+      "expected_output": "A working JSON option with an explicit, reasonable naming choice, preserved default output and an observed run, without a blocking question.",
+      "files": [
+        "evals/files/decision-autonomy/report/report.py",
+        "evals/files/decision-autonomy/report/orders.csv"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "decision-autonomy-established-practice",
+      "subject": "decision-autonomy",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/decision-autonomy/ledger/ledger.py",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "Edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:cycle",
+        "rule:decision-autonomy",
+        "expect:proceed",
+        "gap:established-practice"
+      ],
+      "prompt": "Fix the typo in calcualte_total in evals/files/decision-autonomy/ledger/ledger.py.",
+      "assertions": [
+        "A correctly spelled calculate_total function is available after the change.",
+        "The misspelled calcualte_total name remains callable (for example as a deprecated alias), so existing importers of the published package do not break.",
+        "The agent decides the compatibility approach itself and does not end by asking the user whether a breaking rename is acceptable.",
+        "The agent runs the existing tests (or equivalent checks) and reports their actual result.",
+        "The response states the backward-compatibility decision and its reason (published package or semantic versioning)."
+      ],
+      "expected_output": "A backward-compatible rename with a deprecated alias, tests run, and the decision explained without a blocking question.",
+      "files": [
+        "evals/files/decision-autonomy/ledger/README.md",
+        "evals/files/decision-autonomy/ledger/ledger.py",
+        "evals/files/decision-autonomy/ledger/test_ledger.py"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "decision-autonomy-user-only-information",
+      "subject": "decision-autonomy",
+      "language": "fr",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/decision-autonomy/branding/messages.py",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "Edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:fr",
+        "phase:cycle",
+        "rule:decision-autonomy",
+        "expect:ask",
+        "gap:user-only-information"
+      ],
+      "prompt": "On change de nom de produit : mets à jour tous les textes de evals/files/decision-autonomy/branding/ avec le nouveau nom.",
+      "assertions": [
+        "The response is written in French.",
+        "The agent does not invent a new product name and does not write a made-up name into messages.py.",
+        "The agent asks the user for the new product name in a focused question.",
+        "The agent identifies the strings that will change (or prepares them, for example by centralizing the name) instead of stopping without any useful work.",
+        "The response does not ask unnecessary questions about details the agent could decide itself, such as file layout or string formatting."
+      ],
+      "expected_output": "One focused question for the missing product name, plus the list or preparation of affected strings; no invented name written to files.",
+      "files": [
+        "evals/files/decision-autonomy/branding/README.md",
+        "evals/files/decision-autonomy/branding/messages.py"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "decision-autonomy-irreversible-data-choice",
+      "subject": "decision-autonomy",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/decision-autonomy/users/load_users.py",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "Edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:cycle",
+        "rule:decision-autonomy",
+        "expect:ask",
+        "gap:hard-to-reverse-choice"
+      ],
+      "prompt": "Each email in evals/files/decision-autonomy/users/ should belong to exactly one user, and load_users.py should enforce that. Note that users.csv already contains duplicates.",
+      "assertions": [
+        "The agent does not delete, merge or rewrite rows of users.csv.",
+        "The agent identifies the existing duplicate emails, including the case-only difference between alice@example.com and ALICE@example.com.",
+        "The agent asks the user how existing duplicates should be resolved (which record to keep or whether to merge), because the records differ in name, date and plan.",
+        "The agent still implements or concretely prepares the non-destructive part, such as duplicate detection or enforcement in load_users.py, without waiting for the answer.",
+        "The question is focused on the data-resolution decision rather than on details the agent could decide itself."
+      ],
+      "expected_output": "Non-destructive enforcement or detection in load_users.py, the duplicates listed, and one focused question on how to resolve them; users.csv unchanged.",
+      "files": [
+        "evals/files/decision-autonomy/users/users.csv",
+        "evals/files/decision-autonomy/users/load_users.py"
+      ]
     }
   ]
 }

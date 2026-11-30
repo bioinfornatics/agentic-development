@@ -1,0 +1,6 @@
+id,email,name,created_at,plan
+1,alice@example.com,Alice Martin,2024-01-10,free
+2,bob@example.com,Bob Durand,2024-02-03,pro
+3,ALICE@example.com,Alice M.,2025-06-21,pro
+4,carol@example.com,Carol Petit,2024-03-15,free
+5,bob@example.com,Robert Durand,2025-01-09,free

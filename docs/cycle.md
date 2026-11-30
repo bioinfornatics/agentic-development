@@ -67,8 +67,8 @@ Grill mode walks every open decision with a proposed answer until you confirm th
 
 ## Close an epic with an adversarial review
 
-1. Plan adds an epic review task that waits for every implementation task of the epic.
-2. When only that task remains, Judge reviews the whole epic diff through three independent read-only lenses: code, roadmap and functional behavior; each lens challenges its own conclusions.
+1. When tracker writes are authorized, Plan adds an epic review task that waits for every implementation task of the epic.
+2. When only that task remains, Judge reviews the whole epic diff through three read-only lenses: code, roadmap and functional behavior; each lens challenges its own conclusions. The lenses run as independent subagents when the host offers them; otherwise the verdict stays indeterminate unless you waive that independence.
 3. Each finding states severity, criterion, evidence and fix; blocking findings go through Iterate, and only the affected checks and lenses rerun.
 4. The epic closes once its criteria are verified, blocking findings are resolved and every follow-up has an owner and a tracking item, and only with your closure authority.
 

@@ -1,0 +1,22 @@
+identifie la meilleur maniere d'inserer cette regle dans le plugin au regard du workflow induit par le plugin
+```
+## Adversarial review at the end of every epic
+
+Plan the review when you define the epic. Record its acceptance criteria, key assumptions, and the evidence needed to verify them. Add the review and any resulting fixes to the epic plan. Treat review completion as a condition for closing the epic.
+
+Once the implementation is ready, launch three independent sub-agents in parallel. Give each reviewer the same epic brief, acceptance criteria, implementation diff, and verification results. Assign one focus to each:
+
+- **Code** — Look for correctness issues, regressions, maintainability problems, and gaps in test coverage.
+- **Roadmap** — Challenge sequencing, dependencies, scope, and whether remaining work is correctly prioritized and tracked.
+- **Functional behavior** — Verify that the delivered behavior meets the acceptance criteria across typical user journeys, edge cases, and failure states.
+
+Have each reviewer use **Grill Me** mode. Ask pointed questions, challenge the premises, and seek evidence that could overturn the current conclusion. Resolve questions independently using the repository, tests, project documents, and available sources. Use web research when an assumption depends on external facts. Look for evidence both supporting and contradicting the assumption, and cite the sources used. Escalate to me only when my input or authorization is required to resolve a material issue.
+
+For each finding, record its severity, the affected criterion or assumption, the supporting evidence, and the proposed fix or follow-up. Include any material claim that remains unverified.
+
+Consolidate findings across reviewers, resolve conflicts using the evidence, fix blocking issues, and rerun the affected checks. Close the epic once the acceptance criteria are verified, blocking findings are resolved, and any remaining follow-up has an owner and a tracking item.
+```
+
+---
+
+ok

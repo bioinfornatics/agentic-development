@@ -26,6 +26,9 @@ CURRENT_SUBSET = {
     ("research", "documented-components-unproven-deployment"),
     ("plan", "producer-consumer-and-goal-coverage"), ("plan", "low-risk-existing-evidence"),
     ("implement", "failed-transition-local-pause"), ("iterate", "local-replan-no-progress"),
+    ("cycle", "decision-autonomy-repo-convention"), ("cycle", "decision-autonomy-reversible-choice"),
+    ("cycle", "decision-autonomy-established-practice"), ("cycle", "decision-autonomy-user-only-information"),
+    ("cycle", "decision-autonomy-irreversible-data-choice"),
 }
 
 

@@ -274,7 +274,8 @@ This is an agent instruction, not a runtime cache.
    phase facts; source-only checks remain static, not acceptance.
 
    A previously authorized, unambiguous plan can proceed without a new ritual
-   approval. Ask for actual scope/safety trade-offs or permissions not granted.
+   approval. Ask only as the decision autonomy rule of the communication contract
+   allows, including for permissions not granted.
    Do not start code changes under unresolved blocking assumptions. Retain proposed commit boundaries and the plan-time independent review policy
    for the response drafted in the next step.
 

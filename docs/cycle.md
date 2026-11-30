@@ -56,7 +56,11 @@ a gap. See [test value](../skills/test/references/test-value.md) for the full ru
 
 ## Read each stage's report
 
-The final report uses five sections, in order:
+A short reply replaces the full report for a read-only or unchanged result, or for a small
+verified change confined to one source file and its tests, when there is no commit, handoff,
+judgment or session end. It still states the goal, result, evidence, changed paths and next action.
+
+The full report uses five sections, in order:
 1. **current goal {step: …}**: the outcome addressed and actual phase, with the verified task ID.
 2. **roadmap position**: verified roadmap/epic/US references, a compact cycle visual, next action and blocker/status.
 3. **modified files**: changed paths, or N/A when none changed.
@@ -68,7 +72,7 @@ Do not invent roadmap progress. If it is unavailable, say so and show known cycl
 For example: `Research [reused] → Plan [active] → Implement [pending] → Test [pending] → Judge [pending]`.
 The roadmap describes outcomes; the cycle describes phases. Explain nonstandard transitions with current proof or missing prerequisites.
 Labels remain fixed; values use the user's language. Preserve relevant Goals/Non-goals, criteria, checks and verdict in explanation.
-Blocked and unchanged results still use all five sections.
+A blocked or unchanged result at a commit, handoff, judgment or session end still uses all five sections.
 
 Read requirements before the actions they govern. Read the common output and phase delivery contracts after investigation, before drafting the response.
 

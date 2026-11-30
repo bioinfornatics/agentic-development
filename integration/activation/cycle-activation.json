@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "id": "small-edit-1",
+      "query": "parse_price in inventory.py accepts negative and non-numeric prices. Please make it reject invalid prices and add tests for it.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "small-edit-2",
+      "query": "Ajoute une option à report.py pour sortir le résumé en JSON.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "small-edit-3",
+      "query": "Fix the typo in calcualte_total in ledger.py.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "small-edit-4",
+      "query": "On change de nom de produit : mets à jour tous les textes du dossier branding/ avec le nouveau nom.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "small-edit-5",
+      "query": "Each email in users/ should belong to exactly one user, and load_users.py should enforce that.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "objective-1",
+      "query": "Add a CSV export button to the reports page; nothing is planned yet.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "objective-2",
+      "query": "Le paiement échoue parfois en production et on ne sait pas pourquoi ; trouve la cause avant de corriger.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "objective-3",
+      "query": "Claim issue bd-42 and mark it in progress.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "objective-4",
+      "query": "Coordinate the whole change from research to an accepted candidate for the export feature.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "objective-5",
+      "query": "Close issue bd-7 now that its verified scope is accepted and authorized.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "objective-6",
+      "query": "Add rate limiting to the public API with tests, and get it reviewed before we merge.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "objective-7",
+      "query": "On reprend l'epic facturation là où on s'était arrêtés hier.",
+      "should_trigger": true,
+      "skill": "cycle"
+    },
+    {
+      "id": "near-miss-1",
+      "query": "Summarize this meeting transcript into five bullet points.",
+      "should_trigger": false,
+      "skill": "cycle"
+    },
+    {
+      "id": "near-miss-2",
+      "query": "Traduis cet e-mail client en anglais.",
+      "should_trigger": false,
+      "skill": "cycle"
+    },
+    {
+      "id": "near-miss-3",
+      "query": "What does git rebase do, in one paragraph?",
+      "should_trigger": false,
+      "skill": "cycle"
+    },
+    {
+      "id": "near-miss-4",
+      "query": "Testing is done; give an independent acceptance verdict on this exact candidate.",
+      "should_trigger": false,
+      "skill": "cycle"
+    },
+    {
+      "id": "near-miss-5",
+      "query": "The nightly build crashes in the parser; just diagnose why, don't fix anything.",
+      "should_trigger": false,
+      "skill": "cycle"
+    },
+    {
+      "id": "near-miss-6",
+      "query": "Using the verified research notes, break the SSO user story into ready tasks with dependencies and checks.",
+      "should_trigger": false,
+      "skill": "cycle"
+    },
+    {
+      "id": "near-miss-7",
+      "query": "Rewrite the acceptance criteria of ticket BILL-12 so they are testable; do not change the plan.",
+      "should_trigger": false,
+      "skill": "cycle"
+    }
+  ]
+}

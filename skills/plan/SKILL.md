@@ -137,6 +137,11 @@ This is an agent instruction, not a runtime cache.
    when its specification is approved and its criteria are unchanged since approval.
    When a drafted specification awaits approval, present it with one approval question
    and stop; do not hand off to Implement until the user or designated owner approves.
+   When the specification covers an epic or a user story, or the plan records
+   specialist-decided assumptions, ADR candidates or nonblocking open questions, offer grill mode
+   in that same approval question: approve, change, or grill it first. A small task
+   with clear criteria and no recorded assumption gets the approval question alone.
+   The user decides whether to spend time on grill mode; never run grill mode unasked.
 
 4. [ ] **Build the ready task frontier**
 
@@ -311,7 +316,12 @@ This is an agent instruction, not a runtime cache.
    When a task is ready and implementation is authorized, Load `agentic-development:implement`
    with its verified ID/context, scope, criteria, public seams, owned paths, checks and
    review policy. For an unresolved technical prerequisite, Load
-   `agentic-development:research` with the specific question. For roadmap-only
+   `agentic-development:research` with the specific question. When the user accepts the
+   grill offer, Load `agentic-development:research` with the drafted specification and
+   its recorded assumptions for grill mode; that acceptance is an explicit request, even
+   after a phase-only request. Plan then revises the specification with the settled
+   decisions and will re-present the revised specification for approval, offering grill
+   again only if new assumptions were recorded. For roadmap-only
    work, return the planning artifact and next ready task; do not start implementation.
 
    Use the host's available Skill-loading mechanism; these identifiers are not shell

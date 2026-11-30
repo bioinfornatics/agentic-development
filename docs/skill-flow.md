@@ -12,7 +12,7 @@ flowchart TD
   research -->|bounded probe still needed| research
   research -->|cited context grounds the decision| plan
   research -->|decision-critical gap stays unresolved| halt
-  plan -->|unresolved technical prerequisite| research
+  plan -->|unresolved technical prerequisite, or grill offer accepted| research
   plan -->|approved spec and test list, implementation authorized| implement
   plan -->|roadmap-only request| halt
   implement -->|red, green, refactor| implement
@@ -41,7 +41,7 @@ Every phase verifies inputs and authority, works, integrates observations, then 
 
 ## Order of work: specification, tests, then code
 
-1. **Plan specifies, then lists the tests, before anyone codes.** Criteria with IDs and Given/When/Then, plus a written specification when several tasks or sessions share a story; each criterion names its failing check, seam and oracle, and each story one outer acceptance check. Plan stops for approval by you or a designated owner; Implement starts only from an approved specification.
+1. **Plan specifies, then lists the tests, before anyone codes.** Criteria with IDs and Given/When/Then, plus a written specification when several tasks or sessions share a story; each criterion names its failing check, seam and oracle, and each story one outer acceptance check. Plan stops for approval by you or a designated owner, offering grill mode first for an epic, a story or recorded assumptions; Implement starts only from an approved specification.
 2. **Implement writes one test right before its code; Test and Judge check that order.** The story's outer acceptance check fails first, stays marked pending, and passes last; inside it, red observed per criterion, minimal green, refactor inside the slice; a specification gap goes back to Plan. A proving check never shown to fail is an evidence gap, not proof.
 
 ## Loops and their bounds
@@ -61,7 +61,7 @@ Every phase verifies inputs and authority, works, integrates observations, then 
 | Skill | Notable conditional reads | Tools it may use |
 |---|---|---|
 | cycle | Beads integration or initialization, authorization and review policy, requirements baseline, judgment rubric, candidate identity, state template | `bd`, branch/status inventory, delegation, observed session/checkpoint links if Entire is integrated |
-| research | Delegated investigation, clarification interview (grill mode on request), root-cause investigation, state of the art, reuse decision, knowledge pointers, readiness review | Workers: find files, analyze code, find patterns, optional state of the art; reproduction probes; `domain-modeling` for disputed terms or decision records |
+| research | Delegated investigation, clarification interview (grill mode on request or accepted plan offer), root-cause investigation, state of the art, reuse decision, knowledge pointers, readiness review | Workers: find files, analyze code, find patterns, optional state of the art; reproduction probes; `domain-modeling` for disputed terms or decision records |
 | plan | Requirements baseline, review policy, judgment rubric, specification template (with its epic review section), plan readiness review | `task-authoring` for authorized ticket writes, `domain-modeling` for new or disputed terms and decision records, `bd dep add`, readback |
 | implement | Candidate identity, test value, commit report | Project test runners, `candidate_identity.py`; branch, worktree or commit only with current authority |
 | test | Test value, candidate identity | Project checks, `candidate_identity.py` capture/compare, browser capture for UI |

@@ -1,0 +1,11 @@
+go: agentic-devlopment-dvu, agentic-devlopment-bsd, agentic-devlopment-7xk 
+PR #56-57 validé
+---
+Avant de me poser une question de clarification, applique cette règle.
+
+1. Identifie la décision à prendre, les compétences mobilisées et l’information qui te manque.
+2. Demande-toi si un spécialiste expérimenté pourrait prendre une décision fiable avec le contexte disponible, les sources accessibles et les pratiques établies. Vérifie les sources pertinentes si elles peuvent combler le manque.
+3. Si tu peux trancher, décide et poursuis le travail en autonomie. Si plusieurs options sont valables et que le choix est réversible, prends celle qui sert le mieux mon objectif. Signale ton hypothèse si elle a un effet concret sur le résultat.
+4. Pose-moi une question uniquement si une information ou une préférence que je suis seul à pouvoir fournir change sensiblement le résultat, ou si mon autorisation est nécessaire. Dans ce cas, pose la question la plus ciblée possible et avance sur ce qui peut être fait indépendamment de ma réponse.
+
+Applique cette règle à chaque tâche. Je te délègue les décisions courantes qui relèvent de l’expertise nécessaire pour réaliser le travail.

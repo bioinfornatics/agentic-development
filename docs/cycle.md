@@ -1,7 +1,6 @@
 # Steering the development cycle
 
-Choose a coherent slice: an outcome you can verify and resume independently.
-Do not create one task per file or per phase.
+Choose a coherent slice: an outcome you can verify and resume independently. Do not create one task per file or per phase.
 
 ## Stages and their outputs
 
@@ -14,11 +13,7 @@ Do not create one task per file or per phase.
 | Judge | Compare evidence, requirements and standards | Verdict, findings, applicable score and independence |
 | Iterate | Correct a defect or resolve a prerequisite | Bounded correction and evidence to rerun |
 
-Begin every new development objective with Research, even for a clear request or familiar code.
-Research → Plan → Implement (RPI) prevents plans from relying on unchecked product assumptions.
-The coordinator chooses the next step and finalizes traceability.
-Reuse research only after checking its context coverage and freshness; reuse a plan that is still valid. Do not restart the whole cycle
-on every resumption, but do not skip a necessary check.
+Begin every new development objective with Research, even for a clear request or familiar code. Research → Plan → Implement (RPI) prevents plans from relying on unchecked product assumptions. The coordinator chooses the next step and finalizes traceability. Reuse research only after checking its context coverage and freshness; reuse a plan that is still valid. Do not restart the whole cycle on every resumption, but do not skip a necessary check.
 
 ## Work one epic in batches
 
@@ -39,26 +34,15 @@ For executable behavior:
 5. Refactor inside the slice without changing behavior, then rerun the same tests.
 6. Move to the next behavior and relevant regressions.
 
-Expected results come from the requirement or an independent oracle, not the tested code.
-A documentation-format check does not prove agent behavior.
+Expected results come from the requirement or an independent oracle, not the tested code. A documentation-format check does not prove agent behavior.
 
-Write tests as living documentation: a reader who never opens the implementation should
-learn the rule from them. The name states the rule, the setup holds only the conditions
-that decide the outcome, one action runs, and the assertions show the result and its
-effects. For example, `test_site_without_approval_cannot_be_published` uses an authorized
-publisher, so the refusal can only come from the missing approval, and checks that the
-site stays ready.
+Write tests as living documentation: a reader who never opens the implementation should learn the rule from them. The name states the rule, the setup holds only the conditions that decide the outcome, one action runs, and the assertions show the result and its effects. For example, `test_site_without_approval_cannot_be_published` uses an authorized publisher, so the refusal can only come from the missing approval, and checks that the site stays ready.
 
-Same branch is not a new test. Before adding a case that differs from another only in an
-input value, check that the code or the specification treats that value differently. A
-case the specification names but the code ignores is worth writing: its failure reveals
-a gap. See [test value](../skills/test/references/test-value.md) for the full rules.
+Same branch is not a new test. Before adding a case that differs from another only in an input value, check that the code or the specification treats that value differently. A case the specification names but the code ignores is worth writing: its failure reveals a gap. See [test value](../skills/test/references/test-value.md) for the full rules.
 
 ## Read each stage's report
 
-A short reply replaces the full report for a read-only or unchanged result, or for a small
-verified change confined to one source file and its tests, when there is no commit, handoff,
-judgment or session end. It still states the goal, result, evidence, changed paths and next action.
+A short reply replaces the full report for a read-only or unchanged result, or for a small verified change confined to one source file and its tests, when there is no commit, handoff, judgment or session end. It still states the goal, result, evidence, changed paths and next action.
 
 The full report uses five sections, in order:
 1. **current goal {step: …}**: the outcome addressed and actual phase, with the verified task ID.
@@ -67,31 +51,32 @@ The full report uses five sections, in order:
 4. **closed tasks**: confirmed closed task IDs, or N/A.
 5. **explanation**: what was done and why, evidence, limits and next gate.
 
-States such as blocked, done and loop again are not phases; keep them in roadmap position.
-Do not invent roadmap progress. If it is unavailable, say so and show known cycle progress only.
-For example: `Research [reused] → Plan [active] → Implement [pending] → Test [pending] → Judge [pending]`.
-The roadmap describes outcomes; the cycle describes phases. Explain nonstandard transitions with current proof or missing prerequisites.
-Labels remain fixed; values use the user's language. Preserve relevant Goals/Non-goals, criteria, checks and verdict in explanation.
-A blocked or unchanged result at a commit, handoff, judgment or session end still uses all five sections.
+States such as blocked, done and loop again are not phases; keep them in roadmap position. Do not invent roadmap progress. If it is unavailable, say so and show known cycle progress only. For example: `Research [reused] → Plan [active] → Implement [pending] → Test [pending] → Judge [pending]`. The roadmap describes outcomes; the cycle describes phases. Explain nonstandard transitions with current proof or missing prerequisites. Labels remain fixed; values use the user's language. Preserve relevant Goals/Non-goals, criteria, checks and verdict in explanation. A blocked or unchanged result at a commit, handoff, judgment or session end still uses all five sections.
 
 Read requirements before the actions they govern. Read the common output and phase delivery contracts after investigation, before drafting the response.
 
-A proposed commit has no hash. A recommended session has not been launched.
-The report distinguishes modified files from files actually committed.
+A proposed commit has no hash. A recommended session has not been launched. The report distinguishes modified files from files actually committed.
+
+## Decide, ask and grill
+
+Agents make routine decisions themselves. Before asking you, they check whether an experienced specialist could decide from the available context, sources and established practice; if so, they decide, state any assumption that materially affects the result and continue.
+They ask only for information or a preference that only you hold, or for your authorization, with the most focused question, and keep working on what does not depend on your answer.
+
+When Plan asks you to approve an epic or story specification, or a plan with recorded assumptions, the same question offers grill mode: approve, change, or grill it first.
+Grill mode walks every open decision with a proposed answer until you confirm the list is complete; it never starts unasked, and you can request it at any time, for example *"grill this plan"*.
+
+## Close an epic with an adversarial review
+
+1. When tracker writes are authorized, Plan adds an epic review task that waits for every implementation task of the epic.
+2. When only that task remains, Judge reviews the whole epic diff through three read-only lenses: code, roadmap and functional behavior; each lens challenges its own conclusions. The lenses run as independent subagents when the host offers them; otherwise the verdict stays indeterminate unless you waive that independence.
+3. Each finding states severity, criterion, evidence and fix; blocking findings go through Iterate, and only the affected checks and lenses rerun.
+4. The epic closes once its criteria are verified, blocking findings are resolved and every follow-up has an owner and a tracking item, and only with your closure authority.
 
 ## Judge and correct without changing the rules
 
-Freeze the candidate and criteria before judgment. Tests are evidence,
-not acceptance. Required but unavailable independence remains a limit.
-Choose the scoring mode before implementation; a requested numerical score
-does not disappear because the task is small.
+Freeze the candidate and criteria before judgment. Tests are evidence, not acceptance. Required but unavailable independence remains a limit. Choose the scoring mode before implementation; a requested numerical score does not disappear because the task is small.
 
-Correct the most precise defect, then rerun its checks and regressions.
-Keep evidence that remains valid; invalidate evidence whose inputs have changed.
-Do not lower a threshold or remove a test to obtain success.
-The default budget is three authorized attempts; waiting and diagnosis
-do not consume an attempt. When blocked or out of attempts, stop and prepare
-the handoff. Close only the scope actually verified and authorized.
+Correct the most precise defect, then rerun its checks and regressions. Keep evidence that remains valid; invalidate evidence whose inputs have changed. Do not lower a threshold or remove a test to obtain success. The default budget is three authorized attempts; waiting and diagnosis do not consume an attempt. When blocked or out of attempts, stop and prepare the handoff. Close only the scope actually verified and authorized.
 
 See [how the Skills chain together](skill-flow.md) for the routing map.
 

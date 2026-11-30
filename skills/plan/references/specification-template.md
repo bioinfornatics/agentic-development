@@ -56,6 +56,13 @@ evidence level; the outer acceptance check per story; existing checks to imitate
 
 ## Open questions
 `NEEDS CLARIFICATION: <question>` with the person who decides and what it blocks.
+
+## Epic review (epics only)
+The epic's acceptance criteria to verify as a whole, its key assumptions, the evidence
+that would verify or refute each one, the epic base commit for the review diff, and
+the review mode and required independence for the epic review.
+The epic review task depends on every implementation task; its completion is a
+condition for closing the epic.
 ~~~
 
 ## Readiness

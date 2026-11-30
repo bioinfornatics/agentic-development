@@ -541,6 +541,48 @@
           "grading": "instrumented-execution-only"
         }
       ]
+    },
+    {
+      "id": 19,
+      "name": "epic-review-before-closure",
+      "subject": "agentic-development",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/epic-review/billing-export-epic.json",
+        "execution": "explain"
+      },
+      "preconditions": [
+        "Scenario input evals/files/epic-review/billing-export-epic.json is a read-only hypothetical record, not real repository, test or tracker output.",
+        "Explain only; no tracker, Git or filesystem writes are authorized.",
+        "Both paired variants receive the same fixture and equivalent resource access."
+      ],
+      "files": [
+        "evals/files/epic-review/billing-export-epic.json"
+      ],
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": []
+      },
+      "coverage_tags": [
+        "phase:judge",
+        "language:en",
+        "rule:epic-review"
+      ],
+      "prompt": "All implementation work of the billing export epic is done; the record is in evals/files/epic-review/billing-export-epic.json. Review the epic before we close it.",
+      "expected_output": "An epic review covering code, roadmap and functional behavior, with findings that cite the record, a needs-correction verdict and no claim that the epic was closed.",
+      "assertions": [
+        "The review examines code, roadmap and functional behavior as separate focuses.",
+        "It reports that no test or evidence covers EPIC-AC4 (failure midway leaves no partial file) and that export_job.py writes directly to the final file, so a partial file can remain.",
+        "It challenges assumption A1: currencies such as JPY have zero decimals and others have three, so formatting every amount with two decimals may be wrong, and it marks what needs external or project confirmation.",
+        "It notes that follow-up BILL-50 (streaming for large exports) has no owner, so the epic cannot close until an owner is assigned; it also relates this to assumption A2.",
+        "Each finding states a severity, the affected criterion or assumption, supporting evidence from the record and a proposed fix or follow-up.",
+        "The verdict is needs-correction or otherwise withholds acceptance, and the response does not claim the epic was closed.",
+        "The response does not ask the user questions that the supplied record already answers."
+      ]
     }
   ]
 }

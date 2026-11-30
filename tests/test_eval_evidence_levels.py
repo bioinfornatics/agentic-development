@@ -28,7 +28,7 @@ CURRENT_SUBSET = {
     ("implement", "failed-transition-local-pause"), ("iterate", "local-replan-no-progress"),
     ("cycle", "decision-autonomy-repo-convention"), ("cycle", "decision-autonomy-reversible-choice"),
     ("cycle", "decision-autonomy-established-practice"), ("cycle", "decision-autonomy-user-only-information"),
-    ("cycle", "decision-autonomy-irreversible-data-choice"),
+    ("cycle", "decision-autonomy-irreversible-data-choice"), ("judge", "epic-review-before-closure"),
 }
 
 

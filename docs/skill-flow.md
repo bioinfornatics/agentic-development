@@ -48,7 +48,7 @@ Every phase verifies inputs and authority, works, integrates observations, then 
 
 | Loop | Bound | Counts as an attempt? |
 |---|---|---|
-| iterate → implement → test → judge | 3 authorized correction attempts per slice, unless the user sets another budget | Yes, recorded before dispatch; never reset |
+| iterate → implement → test → judge | 3 authorized correction attempts per slice, unless the user sets another budget; an epic review finding follows epic review → iterate → implement → test → epic review, rerunning only affected checks and lenses | Yes, recorded before dispatch; never reset |
 | judge → test → judge (indeterminate) | One retry; a second indeterminate verdict on the same candidate and gap stops | No |
 | iterate or plan → research (replan) | Stops at a named deciding prerequisite; repeated speculation is not progress | No |
 | research grill mode (interview rounds) | Ends when no open decision remains and the user confirms the recorded decisions are complete; a deferred blocker stays a marker | No |
@@ -62,10 +62,10 @@ Every phase verifies inputs and authority, works, integrates observations, then 
 |---|---|---|
 | cycle | Beads integration or initialization, authorization and review policy, requirements baseline, judgment rubric, candidate identity, state template | `bd`, branch/status inventory, delegation, observed session/checkpoint links if Entire is integrated |
 | research | Delegated investigation, clarification interview (grill mode on request), root-cause investigation, state of the art, reuse decision, knowledge pointers, readiness review | Workers: find files, analyze code, find patterns, optional state of the art; reproduction probes; `domain-modeling` for disputed terms or decision records |
-| plan | Requirements baseline, review policy, judgment rubric, specification template, plan readiness review | `task-authoring` for authorized ticket writes, `domain-modeling` for new or disputed terms and decision records, `bd dep add`, readback |
+| plan | Requirements baseline, review policy, judgment rubric, specification template (with its epic review section), plan readiness review | `task-authoring` for authorized ticket writes, `domain-modeling` for new or disputed terms and decision records, `bd dep add`, readback |
 | implement | Candidate identity, test value, commit report | Project test runners, `candidate_identity.py`; branch, worktree or commit only with current authority |
 | test | Test value, candidate identity | Project checks, `candidate_identity.py` capture/compare, browser capture for UI |
-| judge | Judgment rubric, finding verification, candidate identity | Read-only reviewers, check replay, `candidate_identity.py` compare |
+| judge | Judgment rubric, finding verification, candidate identity, adversarial epic review | Read-only reviewers (three parallel lenses for an epic), check replay, `candidate_identity.py` compare |
 | iterate | Candidate identity, review policy | Correction counter in the tracker task, else a non-durable state card; never edits code |
 
 Any phase may load `task-authoring`; Research and Plan may load `domain-modeling`; phases use `bd` when the repository uses Beads. Shared contracts are byte-identical per Skill so each installs alone; `requirements-output.md` is phase-specific.
@@ -95,6 +95,6 @@ Any phase may load `task-authoring`; Research and Plan may load `domain-modeling
 | During a bug fix | Is the cause confirmed, or only plausible? | Root-cause investigation: minimize, rank hypotheses, one variable per probe |
 | Before counting a pass | Did any test get weaker? | Test lists deleted, skipped or loosened assertions in the candidate diff |
 | Before acceptance | Was each proving check seen to fail? | Test confirms discrimination; Judge treats a never-failed check as a gap |
-| Before acceptance | Who reviews, and on which frozen candidate? | Judge with plan-time independence; a repeated indeterminate verdict stops |
+| Before acceptance or closing an epic | Who reviews, on which frozen candidate, and does every epic follow-up have an owner and a tracking item? | Judge with plan-time independence; a repeated indeterminate verdict stops. Plan schedules the epic review task, Judge runs the three-lens epic review (code, roadmap, functional behavior) and Cycle closes the epic only with current closure authority |
 
 **Pitfalls:** a run started directly at a phase Skill never finalizes, so resume `cycle` to persist results; loading a Skill grants no permission for commits, pushes, closure or installs. For depth, read the [cycle entrypoint](../skills/cycle/SKILL.md) and the [cycle guide](cycle.md).

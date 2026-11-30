@@ -170,6 +170,12 @@ This is an agent instruction, not a runtime cache.
    checks and restart context. In Beads, parents express hierarchy, blocking edges express
    prerequisites; claim is not a file lock. Repair missing task context, not a second tracker.
 
+   When only the epic review task of the active epic remains, route it to Judge in
+   epic-review mode with the epic brief, criteria, epic diff and verification results.
+   Close an epic only when its acceptance criteria are verified, blocking findings are
+   resolved and every remaining follow-up has an owner and a tracking item, and only
+   with current closure authority; an accepted review is not that authority.
+
    When the active epic has no ready tasks for the next batch, propose Research → Plan
    refinement for it, or for the next epic in line once it is complete; switching the active epic still needs
    the user's decision. Refine one batch ahead, not the whole backlog; tracker writes need current authority.

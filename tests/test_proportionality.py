@@ -29,6 +29,19 @@ class Proportionality(unittest.TestCase):
                 self.assertIn(term, text)
             self.assertIn('At an actual phase handoff, render one fenced YAML', text)
 
+    def test_small_verified_change_may_use_compact_delivery(self):
+        # agentic-devlopment-k6w: owner decision 2026-11-30 after measured overhead.
+        for p in (ROOT / 'skills').glob('*/references/common-output.md'):
+            text = ' '.join(p.read_text().split())
+            self.assertIn('Contract version: 1.5.0', text)
+            self.assertIn('A small verified change may also use this path', text)
+            for term in ('one source file and its tests', 'observed passing check',
+                         'no commit, actual handoff, judgment, session-end boundary',
+                         'open blocker or unmet criterion', 'changed paths',
+                         'check command and its result'):
+                self.assertIn(term, text)
+            self.assertIn('full five-section report for any other changed-source delivery', text)
+
     def test_direct_context_verification_not_mandatory_deep_worker(self):
         text = (ROOT / 'skills/research/SKILL.md').read_text()
         self.assertIn('The coordinator may directly verify', text)

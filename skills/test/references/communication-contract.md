@@ -1,7 +1,7 @@
-# Communication contract v1.8.3
+# Communication contract v1.9.0
 
 Contract ID: agentic-development/communication-contract
-Contract version: 1.8.3
+Contract version: 1.9.0
 
 Mandatory for every phase. This is an instruction contract, not a tool firewall.
 Respond in the user's language. Keep evidence and decisions inspectable; do not
@@ -13,6 +13,7 @@ inventing roadmap identifiers, permissions, test results, or acceptance.
 - [Common checkpoint](#common-checkpoint)
 - [Required structure and notification fields](#required-structure-and-notification-fields)
 - [Roadmap and working tree](#roadmap-and-working-tree)
+- [Decision autonomy before asking](#decision-autonomy-before-asking)
 - [Early transition notices](#early-transition-notices)
 - [Evidence, judgment and confidence](#evidence-judgment-and-confidence)
 - [UI reporting (conditional)](#ui-reporting-conditional)
@@ -61,11 +62,29 @@ A path alone does not establish ownership. Track agent changes separately.
 Do not reset, overwrite, stage, stash or discard pre-existing work implicitly.
 Report + added, ~ modified, - removed, = unchanged for relevant paths.
 
+## Decision autonomy before asking
+
+Before asking the user a clarifying question:
+
+1. Name the decision, the expertise it requires and the missing information.
+2. Test whether an experienced specialist could decide reliably from available
+   context, accessible sources and established practice; consult the sources
+   that can close the gap.
+3. If so, decide and continue. Among valid reversible options choose the one that
+   best serves the user's goal; state the assumption when it materially affects the outcome.
+4. Ask only when information or a preference only the user holds would materially
+   change the outcome, or when authorization is required. Ask the most focused
+   question and continue work that does not depend on the answer.
+
+Routine decisions within the work's expertise are delegated. This rule grants no
+permission: authorization-policy.md gates, such as commits, pushes, tracker
+closure and specification approval, still require the user's authority.
+
 ## Early transition notices
 
 Announce an impending transition before acting when its trigger becomes known.
 If existing authorization covers the action, announce intent, act, then report
-what actually happened. Ask only for unresolved scope, safety or trade-off decisions.
+what actually happened. Ask only as the decision autonomy rule above allows.
 Check permission per action: creating files does not authorize commits or pushes.
 
 | Decision | Trigger | Report and safeguard |

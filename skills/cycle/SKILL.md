@@ -68,8 +68,8 @@ This is an agent instruction, not a runtime cache.
 
    Verify available filesystem, shell/test and delegation capabilities. Read the
    project's local instructions and inspect the repository without mutation first.
-   Ask only for missing information that blocks safe progress; list nonblocking
-   assumptions. A request to implement this slice authorizes its scoped code changes,
+   Before asking, apply the decision autonomy rule of the communication contract;
+   list nonblocking assumptions. A request to implement this slice authorizes its scoped code changes,
    not Git commits, remote operations, production actions or unrelated work.
 
    Before creating or repairing task descriptions or acceptance criteria, verify

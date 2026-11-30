@@ -1,0 +1,19 @@
+Subagent ID: 20261130_48
+
+You are an independent, read-only Judge. Load the skill agentic-development:judge (if unavailable, read skills/judge/SKILL.md in the repo and say so). Do NOT modify any file, do not commit, do not run git commands that mutate state.
+
+Repository: /home/jmercier/Codes/me/agentic-development, branch feature/grill-offer-at-planning, uncommitted working-tree change against HEAD (develop 5742648). Inspect it with `git diff` and `git status` (untracked new file tests/test_grill_offer.py).
+
+Task agentic-devlopment-dvu (read with `bd show agentic-devlopment-dvu`). User request: "grill mode should activate automatically during task planning, or at minimum ask the user whether they want to launch grill mode". Coordinator's decision (per the plugin's decision autonomy rule in skills/*/references/communication-contract.md): offer, not auto-run, folded into Plan's existing single approval question.
+
+Acceptance criteria:
+AC1 Given a drafted epic/US specification, or a plan recording specialist-decided assumptions, ADR candidates or open questions, When Plan asks for approval, Then the same question offers grill mode first.
+AC2 Given a small task with clear criteria and no recorded assumption, Then no grill offer (one approval question only).
+AC3 Given the user accepts, Then Plan loads Research grill mode with the drafted specification and re-presents the revised specification for approval; grill never runs unasked.
+AC4 docs/skill-flow.md and tests reflect the plan->research route condition; full suite green.
+
+Checks to replay: `python3 -B -m unittest discover -s tests` (expect 434 OK) and `python3 -B -m unittest tests.test_grill_offer -v`. Verify red-capability: the new tests' asserted phrases must be absent from HEAD (`git show HEAD:skills/plan/SKILL.md` etc.).
+
+Review adversarially: consistency with skills/research/references/clarification-interview.md (grill mode only on user request; 'interrogation does not' for clear requests), with the decision autonomy rule, with the existing 'one approval question and stop' rule in plan step 3, with the AGENTS.md rule that a handoff route change updates docs/skill-flow.md and tests/test_skill_flow.py together (is a test_skill_flow.py update needed for the label change, or is the new test file sufficient?), with docs/skill-flow.md 100-line limit, and whether the coordinator's choice (offer vs auto) is a reasonable reading of the user's request. Check wording clarity ('approve, change, or grill it first') and whether the trigger conditions are too broad or too narrow (e.g., Plan step 3 approval of a single small task vs spec).
+
+Return: verdict (accepted / needs-correction / indeterminate), per-AC result with evidence (file:line), blocking findings (severity, criterion, evidence, minimal fix) and non-blocking notes. Keep it under 500 words.

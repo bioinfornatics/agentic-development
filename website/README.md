@@ -63,8 +63,8 @@ links; optional non-guide references become GitHub source links, not public copi
 Only the two homes and four guides in each language are published. AGENTS.md, Skill fixtures, evidence and task data are never copied.
 This documentation builder does not install the agent plugin or activate Goose hooks.
 
-The workflow is in .github/workflows/pages.yml. Pushes to develop or main and PRs targeting
-them verify source contracts and build both English and French locales
+The workflow is in .github/workflows/pages.yml. Pushes to develop and PRs targeting
+develop verify source contracts and build both English and French locales
 without checking publication prerequisites, reading Pages configuration or deploying.
 main holds only the generated installation projection, without this workflow or the
 guide sources, so the site is published from the released source: a workflow_dispatch

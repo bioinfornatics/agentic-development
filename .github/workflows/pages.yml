@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: documentation-pages-${{ github.ref }}
+  group: documentation-pages-${{ github.ref }}${{ inputs.publish && '-publish' || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

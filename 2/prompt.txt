@@ -1,0 +1,6 @@
+est-ce que la documentation a était mis a jour et publié ?
+est-ce que les mode comme grille me sont automatique ou decl"enché sur demande utilisateur ?
+
+---
+
+pour le grill mode il devrait s'activer automatiquement lors de la planifiation de tache ou a minima demandé a l'utilisateur s'il veut lancer le grill mode

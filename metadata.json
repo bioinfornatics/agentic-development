@@ -3,11 +3,12 @@
   "checkpoint_id": "01M8NYSXNNSDGRNA8WBMPT5HT3",
   "strategy": "manual-commit",
   "branch": "feature/grill-offer-at-planning",
-  "checkpoints_count": 2,
+  "checkpoints_count": 4,
   "files_touched": [
     "docs/skill-flow.md",
     "skills/plan/SKILL.md",
-    "skills/research/references/clarification-interview.md"
+    "skills/research/references/clarification-interview.md",
+    "tests/test_grill_offer.py"
   ],
   "sessions": [
     {
@@ -23,6 +24,13 @@
       "compact_transcript": "/1/transcript.jsonl",
       "content_hash": "/1/content_hash.txt",
       "prompt": "/1/prompt.txt"
+    },
+    {
+      "metadata": "/2/metadata.json",
+      "transcript": "/2/full.jsonl",
+      "compact_transcript": "/2/transcript.jsonl",
+      "content_hash": "/2/content_hash.txt",
+      "prompt": "/2/prompt.txt"
     }
   ],
   "token_usage": {
@@ -30,17 +38,17 @@
     "cache_creation_tokens": 0,
     "cache_read_tokens": 0,
     "output_tokens": 0,
-    "api_call_count": 12
+    "api_call_count": 237
   },
   "redaction": {
-    "replacements": 0,
+    "replacements": 8,
     "layers": {
       "betterleaks": 0,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 0,
+      "credential_value": 2,
       "credentialed_uri": 0,
-      "entropy": 0,
+      "entropy": 6,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

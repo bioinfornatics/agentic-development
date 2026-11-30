@@ -51,6 +51,15 @@ class EpicReview(unittest.TestCase):
                      'never edit the candidate'):
             self.assertIn(term, ref)
 
+    def test_judge_routes_epic_gaps_through_the_coordinator(self):
+        # Judge hands off only to Iterate (docs/skill-flow.md); gaps go back via Cycle.
+        ref = read('skills/judge/references/epic-review.md')
+        self.assertNotIn('missing criterion to Plan', ref)
+        self.assertIn('Cycle routes the gap', ref)
+        self.assertIn('correction slice of the epic review task', ref)
+        self.assertIn('blocking edge removed with current tracker authority', ref)
+        self.assertIn('inputs unchanged on the epic candidate', ref)
+
     def test_cycle_closes_an_epic_only_after_the_review(self):
         cycle = read('skills/cycle/SKILL.md')
         self.assertIn('Judge in epic-review mode', cycle)

@@ -100,6 +100,10 @@ This is an agent instruction, not a runtime cache.
    acceptance, judging or closing a task/US. Independence and closure requirements are
    set at plan time, before implementation; a missing capability does not waive them.
 
+   For an epic whose review task is the only open work, read
+   [the adversarial epic review](references/epic-review.md) before binding the epic
+   candidate from its base commit and before dispatching reviewers.
+
    Match proofs to candidate/environment and scope. Inspect relevant code and
    actual test artifacts; do not accept builder summaries as sole proof.
 
@@ -149,8 +153,6 @@ This is an agent instruction, not a runtime cache.
    Reproduce checks only when capabilities and permissions allow; do not mutate
    the candidate or repair code while judging.
 
-   For an epic whose review task is the only open work, read
-   [the adversarial epic review](references/epic-review.md) before dispatching reviewers.
    If specialist or parallel reviewers are used, verify actual invocation/completion status, source/candidate identity, result locators and required independence. Incomplete results remain provisional.
 
 4. [ ] **Verify findings and derive the scoped verdict**

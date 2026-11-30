@@ -1,7 +1,9 @@
 # Adversarial epic review
 
-Use when the epic review task is the only open work of an epic: every implementation
-task is closed or explicitly deferred. This is Judge's acceptance review for the whole
+Use when the epic review task is the only open work of an epic. A deferred
+implementation task must first leave the epic as an owned follow-up, its blocking edge
+removed with current tracker authority; until then the review is not ready. This is
+Judge's acceptance review for the whole
 epic, not a new phase. It reuses the review policy, finding verification and candidate
 identity already linked from Judge. Reviewers never edit the candidate, the tracker
 or Git; acceptance is not closure authority.
@@ -19,9 +21,12 @@ or Git; acceptance is not closure authority.
 Read the epic specification and its Epic review section: acceptance criteria, key
 assumptions, evidence that would verify or refute them and the epic base commit.
 Build the epic diff from that base commit to the frozen candidate and bind it with
-candidate identity. Collect verification results already recorded by Test for the
-epic's tasks. A missing base commit, criterion or result is a named gap, not an
-invented input; route a missing check to Test or a missing criterion to Plan.
+candidate identity; list unrelated merged changes, such as tracker snapshots, as
+explicit exclusions. Collect verification results recorded by Test for the epic's
+tasks and reuse one only when candidate identity shows its inputs unchanged on the
+epic candidate; otherwise it is a missing check. A missing base commit, criterion or
+result is a named gap, not an invented input: report it as indeterminate and name its
+supplier (Test for a check, Plan for a criterion); Cycle routes the gap.
 
 Give every reviewer the same epic brief, acceptance criteria, epic diff and
 verification results, plus read access to the repository, tests, project documents
@@ -68,9 +73,10 @@ Consolidate findings across the three lenses: merge duplicates, resolve conflict
 with the evidence and keep any unresolved conflict as a named uncertainty. Derive one
 scoped verdict for the epic:
 
-- `needs-correction` when a blocking finding exists: hand it to Iterate, which owns
-  the correction budget; after the repair, Test and this review rerun the affected
-  checks and lenses only.
+- `needs-correction` when a blocking finding exists: hand it to Iterate. Each
+  blocking finding is a correction slice of the epic review task with Iterate's
+  budget; its corrective work stays under the epic. After the repair, Test and this
+  review rerun the affected checks and lenses only.
 - `indeterminate` when mandatory evidence or required independence is missing.
 - `accepted` when every acceptance criterion is verified on the frozen candidate,
   no blocking finding remains and every non-blocking finding has a proposed

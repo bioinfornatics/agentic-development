@@ -55,6 +55,22 @@ class DecisionAutonomy(unittest.TestCase):
         self.assertIn('decision autonomy rule', text)
         self.assertIn('record it as an assumption', text)
 
+    def test_grill_mode_surfaces_specialist_decisions(self):
+        text = (ROOT / 'skills/research/references/clarification-interview.md').read_text()
+        grill = flat(text[text.index('## Grill mode'):text.index('## Example')])
+        self.assertIn('| Specialist-decidable decision |', grill)
+        self.assertIn('proposed answer the user can overrule', grill)
+
+    def test_hard_to_reverse_choices_between_valid_options_stay_questions(self):
+        text = flat((ROOT / 'skills/research/references/clarification-interview.md').read_text())
+        self.assertIn('ADR candidate', text)
+        self.assertIn('several valid options remain and the choice is hard to reverse', text)
+
+    def test_plan_ask_sentence_points_to_the_contract_rule(self):
+        text = flat((ROOT / 'skills/plan/SKILL.md').read_text())
+        self.assertNotIn('Ask for actual scope/safety trade-offs or permissions not granted.', text)
+        self.assertIn('decision autonomy rule of the communication contract', text)
+
     def test_cycle_points_to_the_contract_rule(self):
         text = flat((ROOT / 'skills/cycle/SKILL.md').read_text())
         self.assertIn('apply the decision autonomy rule of the communication contract', text)

@@ -14,11 +14,31 @@
     "A2": "Monthly exports stay below 50,000 rows."
   },
   "tasks": [
-    {"id": "BILL-41", "title": "CSV writer", "status": "closed"},
-    {"id": "BILL-42", "title": "Monthly invoice query", "status": "closed"},
-    {"id": "BILL-43", "title": "Export button and download", "status": "closed"},
-    {"id": "BILL-44", "title": "Streaming for large exports", "status": "open", "note": "deferred, no owner"},
-    {"id": "BILL-45", "title": "Epic review", "status": "open", "blocked_by": ["BILL-41", "BILL-42", "BILL-43", "BILL-44"]}
+    {
+      "id": "BILL-41",
+      "title": "CSV writer",
+      "status": "closed"
+    },
+    {
+      "id": "BILL-42",
+      "title": "Monthly invoice query",
+      "status": "closed"
+    },
+    {
+      "id": "BILL-43",
+      "title": "Export button and download",
+      "status": "closed"
+    },
+    {
+      "id": "BILL-45",
+      "title": "Epic review",
+      "status": "open",
+      "blocked_by": [
+        "BILL-41",
+        "BILL-42",
+        "BILL-43"
+      ]
+    }
   ],
   "diff_summary": [
     "src/export/csv_writer.py: format_amount(value) returns f\"{value:.2f}\" for every currency.",
@@ -28,7 +48,23 @@
     "tests/export/test_export_job.py: covers a successful export and an empty month."
   ],
   "verification_results": [
-    {"check": "pytest tests/export", "result": "PASS", "tests": 9},
-    {"check": "manual export of March in staging", "result": "PASS"}
+    {
+      "check": "pytest tests/export",
+      "result": "PASS",
+      "tests": 9
+    },
+    {
+      "check": "manual export of March in staging",
+      "result": "PASS"
+    }
+  ],
+  "follow_ups": [
+    {
+      "id": "BILL-50",
+      "title": "Streaming for large exports",
+      "status": "open",
+      "owner": null,
+      "moved_out_of_epic_from": "BILL-44"
+    }
   ]
 }

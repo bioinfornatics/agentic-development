@@ -1,0 +1,19 @@
+il faut rajouter la regles ci dessous, identifie les skills fournis par le plugins afin d'identifier la meilleure choses a faire pour ajouter la regle:
+Avant de me poser une question de clarification, applique cette règle (note je me demande si les regles devrait pas aussi etre dans bd memory, a réfléchir): 
+Before asking me a clarifying question, follow this rule.
+
+1. Identify the decision to make, the expertise it requires, and the information you are missing.
+2. Ask yourself whether an experienced specialist could make a reliable decision using the available context, accessible sources, and established practices. Check relevant sources if they can fill the gap.
+3. If you can make the decision, do so and keep working independently. If several options are valid and the choice is reversible, choose the one that best serves my goal. State your assumption if it materially affects the outcome.
+4. Ask me only if information or a preference that only I can provide would materially change the outcome, or if my authorization is required. Ask the most focused question possible and continue any work that does not depend on my answer.
+
+Apply this rule to every task. I delegate routine decisions that fall within the expertise needed to complete the work.
+
+---
+
+oui
+
+---
+
+j'ai eu des alerte selinux! 
+oui commit, pourquoi tu demande! tu dois pourtant appliquer la regle

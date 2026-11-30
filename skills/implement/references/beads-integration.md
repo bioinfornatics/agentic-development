@@ -1,7 +1,7 @@
-# Conditional Beads integration v1.5.0
+# Conditional Beads integration v1.6.0
 
 Contract ID: agentic-development/beads-integration
-Contract version: 1.5.0
+Contract version: 1.6.0
 Apply only when the repository uses Beads; this is a bridge, not a CLI manual.
 
 ## Obtain current operating instructions
@@ -15,6 +15,7 @@ Apply only when the repository uses Beads; this is a bridge, not a CLI manual.
 - Beads owns status, dependencies and durable follow-up; phase artifacts and restart prompts supply evidence, not a competing task database. One coordinator owns updates per issue; workers return findings and evidence. A claim grants neither file ownership nor Git authority.
 - Keep description structured, criteria in the acceptance field, results in notes; apply ticket authoring before repairs. When authorized, record progress, proof locators, blockers and restart action; verify updates/closure by readback. Preserve incomplete work.
 - Close a task only with Test evidence, a Judge `accepted` verdict for that exact candidate and current closure authority; otherwise it stays open and its notes get the named blocker and restart action. Passing tests, session end or a commit does not approve a parent/US/release.
+- Close an epic only after its epic review task is closed with a Judge `accepted` verdict, its blocking findings are resolved and each remaining follow-up is an open issue with an owner (`--deps discovered-from:<review-task>`); closure still needs current authority.
 - List batch WIP with `bd list --status in_progress --parent <epic>` and ready work with `bd ready --parent <epic>`. Record discovered work as an open follow-up with `bd create ... --deps discovered-from:<id>`; never claim it or add it to the active batch.
 - Release a blocked batch task with `bd update <id> --status open --assignee ""`; record its named blocker (native dependency edge when one exists) and restart action; other batch tasks continue.
 

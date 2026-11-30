@@ -15,6 +15,7 @@ Resolve approved scope, frozen candidate, evidence index, review mode and indepe
 | Review requirement fidelity and repository standards | Assess requested behavior separately from documented quality standards | Separate requirement and standards findings with sources and corrective checks |
 | Score a candidate | Apply the review mode and rubric agreed before implementation | Evidence-derived weighted score/coverage, or N/A in predefined small-task mode |
 | Review a branch, diff or pull request without Test evidence | Bind its exact head commit as the frozen candidate; review it against stated criteria and standards; name the missing Test evidence | Findings labeled non-acceptance; indeterminate unless a confirmed defect requires correction; not merge approval |
+| Review a completed epic before its closure | Apply the adversarial epic review: three parallel lenses, self-challenge, consolidated findings | One epic verdict, blocking findings for Iterate and owned follow-ups |
 | Evidence or required independence is missing | Record the exact gap; use indeterminate unless a known defect already requires correction | Specific prerequisite, not self-approval or an invented pass |
 
 Execute the selected action through the workflow below and verify its result
@@ -98,6 +99,10 @@ This is an agent instruction, not a runtime cache.
    acceptance/review requirements, before implementation, and before proposing or agreeing
    acceptance, judging or closing a task/US. Independence and closure requirements are
    set at plan time, before implementation; a missing capability does not waive them.
+
+   For an epic whose review task is the only open work, read
+   [the adversarial epic review](references/epic-review.md) before binding the epic
+   candidate from its base commit and before dispatching reviewers.
 
    Match proofs to candidate/environment and scope. Inspect relevant code and
    actual test artifacts; do not accept builder summaries as sole proof.

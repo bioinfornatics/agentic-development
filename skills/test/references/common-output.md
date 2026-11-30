@@ -1,7 +1,7 @@
-# Common delivery output contract v1.4.1
+# Common delivery output contract v1.5.0
 
 Contract ID: agentic-development/common-output
-Contract version: 1.4.1
+Contract version: 1.5.0
 
 Read after investigation and before drafting every user-facing phase delivery,
 including blocked, unchanged and standalone results. Reuse unchanged guidance
@@ -32,7 +32,12 @@ A blocked result can use this path only when the same boundary conditions hold.
 No cycle visual, empty headings or YAML card is required on this path. Do not turn
 an ordinary answer into a handoff/session end merely to satisfy a template.
 
-Use the full five-section report for changed-source delivery, actual handoff,
+A small verified change may also use this path: edits confined to one source file and its
+tests, at least one observed passing check bound to the change, and no commit, actual handoff,
+judgment, session-end boundary, open blocker or unmet criterion. Also state the changed paths
+and the check command and its result.
+
+Use the full five-section report for any other changed-source delivery, actual handoff,
 commit, judgment or session-end boundaries, or an explicit full-report request.
 An actual handoff retains the state card/restart prompt and boundary facts below;
 compact delivery never waives provenance, permissions, review or tracker gates.

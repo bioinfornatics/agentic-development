@@ -1,7 +1,7 @@
-# Judgment independence and closure v1.0.0
+# Judgment independence and closure v1.1.0
 
 Contract ID: agentic-development/review-policy
-Contract version: 1.0.0
+Contract version: 1.1.0
 
 ## Plan-time choice
 
@@ -42,3 +42,11 @@ with no blockers. Score is separate and cannot authorize closure. A tracker
 update is a separate permitted action: verify authority and actual outcome.
 Only the designated owner closes the completed issue's scope; do not close a
 shared parent because one subtask finished. Human approval is never self-granted.
+
+## Epic acceptance
+
+Epic acceptance requires the adversarial epic review: three independent read-only
+lenses (code, roadmap, functional behavior) on one frozen epic candidate. Without a
+verified subagent capability the review runs as `direct, reduced independence`; its
+verdict is then indeterminate unless the user or an active trusted project policy
+waives epic review independence for that epic, recorded with its source.

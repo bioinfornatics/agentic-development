@@ -64,32 +64,36 @@ Only the two homes and four guides in each language are published. AGENTS.md, Sk
 This documentation builder does not install the agent plugin or activate Goose hooks.
 
 The workflow is in .github/workflows/pages.yml. Pushes to develop and PRs targeting
-develop or main verify source contracts and build both English and French locales
+develop verify source contracts and build both English and French locales
 without checking publication prerequisites, reading Pages configuration or deploying.
-Pushes to main automatically build and publish after repository guards pass.
-This workflow is adapted from the delivered integration repository. It has not
-executed from this standalone candidate; no publication is performed by preparation.
+main holds only the generated installation projection, without this workflow or the
+guide sources, so the site is published from the released source: a workflow_dispatch
+on develop with publish true reads source_head from main's distribution.json, checks
+that develop contains it, and builds and deploys that commit. The site therefore
+describes the released version, not unreleased develop changes.
 Browser verification remains separate from a successful build.
 
 ## Prepare GitHub Pages (separate remote authorization)
 
-1. Confirm the repository/default branch: bioinfornatics/agentic-development, main.
+1. Confirm the repository and source branch: bioinfornatics/agentic-development, develop.
 2. Review and commit/push intended source only when separately authorized.
 3. In Settings → Pages, select GitHub Actions as the build source.
-4. Restrict the github-pages environment to the default branch and require
+4. Restrict the github-pages environment to the develop branch and require
    reviewer approval where available for the repository/plan.
 5. Set PAGES_REPOSITORY to exact OWNER/REPOSITORY and PAGES_DEPLOY_ENABLED to true
    only after reviewing public content and explicitly authorizing hosting.
 6. Run workflow_dispatch with publish false first and inspect the artifact.
-7. After explicit publication approval, dispatch on the default branch with
-   publish true; verify the resulting public URL and both locales.
+7. After a release is promoted to main and publication is separately authorized,
+   dispatch on develop with publish true; verify the public URL and both locales:
 
-Only pushes to main request publication automatically; develop pushes and PRs
-never publish and have no Pages/OIDC write permissions. Manual publish defaults
-to false. Publication fails
-unless both variables match the guards and the default branch is used. To pause
-automatic publication, set PAGES_DEPLOY_ENABLED to false; main builds fail closed.
-PR runs are isolated per ref; publication runs serialize on the main ref.
+       gh workflow run pages.yml --ref develop -f publish=true
+
+Only a publish dispatch on develop deploys; pushes and PRs never publish and have
+no Pages/OIDC write permissions. Manual publish defaults to false. Publication fails
+unless both variables match the guards, develop is the dispatched ref and develop
+contains the released source_head. To pause publication, set PAGES_DEPLOY_ENABLED
+to false; publish dispatches then fail closed. PR runs are isolated per ref;
+publication runs serialize on the develop ref.
 configure-pages reads metadata with enablement false, without enabling Pages.
 Build permissions are read-only; only deployment has Pages/OIDC writes.
 Leave site_url empty for publication to use existing Pages metadata including

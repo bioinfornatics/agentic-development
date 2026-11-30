@@ -56,6 +56,9 @@ contained, locked dependency closure and explicit host prerequisites.
 5. Recheck approval, source SHA and current main immediately before a separately
    authorized generated-tree publication. Changed inputs or stale approval stop it.
 6. Publish without force, then verify remote provenance and the published inventory.
+7. With separate publication authority, dispatch Pages publication from develop
+   (`gh workflow run pages.yml --ref develop -f publish=true`); it builds the
+   released source_head recorded on main. Verify the public site and both locales.
 
 Do not use GitHub Merge on a develop-to-main source request. Use squash
 only for an exact verified generated-tree PR based on previous main. Source changes enter main only

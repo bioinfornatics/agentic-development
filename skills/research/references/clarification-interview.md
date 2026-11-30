@@ -10,6 +10,9 @@ unless the user explicitly asks for grill mode below.
 1. Sort each gap into a fact or a decision. A fact has an answer somewhere you
    can read: code, documentation, tracker or history. Find it, cite where it came
    from, and do not turn it into a question; the user is asked for decisions only.
+   Then apply the decision autonomy rule of the communication contract: when an
+   experienced specialist could make a decision reliably and the choice is
+   reversible, make it, record it as an assumption and do not ask it.
 2. Map how the open decisions depend on each other. A decision is ready once
    everything it relies on is settled; only ready decisions are asked.
 3. Put each ready decision in its own numbered question, at most three per turn

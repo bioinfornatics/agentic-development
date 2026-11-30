@@ -36,8 +36,8 @@ class PersistenceCheckpoints(unittest.TestCase):
 
     def test_ac6_copies_identical_and_version_bumped(self):
         self.assertEqual(len(set(self.blobs)), 1)
-        self.assertIn('Contract version: 1.5.0', self.text)
-        self.assertIn('v1.5.0', self.text.splitlines()[0])
+        self.assertIn('Contract version: 1.6.0', self.text)
+        self.assertIn('v1.6.0', self.text.splitlines()[0])
 
     def test_ac1_checkpoints_are_named(self):
         for moment in ('confirmed task or epic closure', 'handoff', 'session end'):

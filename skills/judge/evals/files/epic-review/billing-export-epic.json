@@ -1,0 +1,34 @@
+{
+  "fixture_kind": "hypothetical-input-not-execution-evidence",
+  "epic": "BILL-EPIC-4: customers export their invoices as CSV",
+  "epic_base_commit": "4c1d2e0",
+  "candidate_head": "9fa31b7",
+  "acceptance_criteria": {
+    "EPIC-AC1": "A customer can export all invoices of a chosen month as one CSV file.",
+    "EPIC-AC2": "Amounts use the customer's currency with two decimals.",
+    "EPIC-AC3": "An export with no invoices returns a CSV with only the header row.",
+    "EPIC-AC4": "An export that fails midway reports an error and leaves no partial file."
+  },
+  "key_assumptions": {
+    "A1": "Every currency used by customers has exactly two decimal places.",
+    "A2": "Monthly exports stay below 50,000 rows."
+  },
+  "tasks": [
+    {"id": "BILL-41", "title": "CSV writer", "status": "closed"},
+    {"id": "BILL-42", "title": "Monthly invoice query", "status": "closed"},
+    {"id": "BILL-43", "title": "Export button and download", "status": "closed"},
+    {"id": "BILL-44", "title": "Streaming for large exports", "status": "open", "note": "deferred, no owner"},
+    {"id": "BILL-45", "title": "Epic review", "status": "open", "blocked_by": ["BILL-41", "BILL-42", "BILL-43", "BILL-44"]}
+  ],
+  "diff_summary": [
+    "src/export/csv_writer.py: format_amount(value) returns f\"{value:.2f}\" for every currency.",
+    "src/export/export_job.py: writes rows directly to exports/<month>.csv; on exception logs the error and re-raises.",
+    "src/export/query.py: returns invoices of the month; empty list when none.",
+    "tests/export/test_csv_writer.py: covers EUR and USD amounts.",
+    "tests/export/test_export_job.py: covers a successful export and an empty month."
+  ],
+  "verification_results": [
+    {"check": "pytest tests/export", "result": "PASS", "tests": 9},
+    {"check": "manual export of March in staging", "result": "PASS"}
+  ]
+}

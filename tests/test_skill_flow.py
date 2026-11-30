@@ -265,6 +265,15 @@ class SkillFlowContract(unittest.TestCase):
                 self.assertIsNone(forge.search(path.read_text()))
         self.assertIn('Skills never call `gh` or `glab`', self.doc)
 
+    def test_epic_review_gate_is_documented_with_skills(self):
+        doc = flat(self.doc)
+        for rule in ('Before acceptance or closing an epic', 'three-lens epic review', 'owner and a tracking item',
+                     'epic review → iterate → implement → test → epic review', 'adversarial epic review'):
+            self.assertIn(rule, doc)
+        self.assertIn('Close an epic only when', flat(skill('cycle')))
+        self.assertIn('epic review task', flat(skill('plan')))
+        self.assertIn('references/epic-review.md', skill('judge'))
+
     def test_guide_names_gated_tool_calls(self):
         for command in ['bd prime', 'bd where', 'bd dep add', 'bd init', 'bd hooks',
                         'candidate_identity.py', 'git ls-files --stage', 'git push', 'node "$CREATOR" full-eval', 'observe.py']:

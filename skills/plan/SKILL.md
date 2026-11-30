@@ -18,7 +18,7 @@ explicitly. Then resolve planning level, tracker and current write permissions.
 | Intent / condition | Execute | Required result |
 |---|---|---|
 | Create or refine a roadmap | Define outcomes, success evidence, ordering and major dependencies; detail only the near-term frontier | Proposed or currently approved roadmap, with approval status and next outcome |
-| Structure an epic or user story | Define capability or observable user behavior, Goals/Non-goals and requirement-derived criteria | Epic/US scope, relevant error paths, measurable NFRs and verification matrix |
+| Structure an epic or user story | Define capability or observable user behavior, Goals/Non-goals and requirement-derived criteria; for an epic, plan its adversarial review | Epic/US scope, relevant error paths, measurable NFRs and verification matrix |
 | Turn research or a US into executable tasks | Decompose by independently reviewable result, assign exclusive ownership and prerequisite edges | Ready task graph with inputs, outputs, permissions, checks and task-ID-only restart context |
 | Create or update tickets in the agreed tracker | Inspect existing issues, reuse matching work and perform only authorized writes; read back each changed issue | Actual IDs, verified fields/edges and next ready task; failed writes remain failed |
 
@@ -90,6 +90,12 @@ This is an agent instruction, not a runtime cache.
    criteria and milestones; detail the ready frontier, not all distant work.
    Separate mock/local acceptance from installed-package,
    real-provider or production requirements. Keep open criteria visible.
+
+   When defining an epic, plan its adversarial review: fill the Epic review section of
+   the specification template and, when tracker
+   writes are authorized, create one epic review task blocked by every implementation
+   task of the epic. Review completion is a condition for closing the epic; fixes it
+   triggers join the epic plan through Iterate.
 
 3. [ ] **Set verification and review gates**
 

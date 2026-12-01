@@ -93,7 +93,7 @@ This is an agent instruction, not a runtime cache.
 
    Apply the [depth pass](references/ticket-authoring.md#depth-pass) to the
    specification and to every epic, user story or task you draft: state the outcome
-   the request serves, the job in verbs, the practitioner methods and raw material,
+   the request serves beyond its literal deliverable, the job in verbs, the practitioner methods and raw material,
    and for each decision-critical criterion an oracle other than the implementer or
    requester. Keep higher-altitude options and stretch targets as labelled proposals;
    they enter scope only when approved.

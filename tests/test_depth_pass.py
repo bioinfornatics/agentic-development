@@ -77,7 +77,7 @@ class PlanDepthPass(unittest.TestCase):
 
     def test_amb2_step2_applies_the_pass(self):
         for rule in ('references/ticket-authoring.md#depth-pass', 'every epic, user story or task you draft',
-                     'the outcome the request serves', 'the job in verbs',
+                     'the outcome the request serves beyond its literal deliverable', 'the job in verbs',
                      'an oracle other than the implementer or requester'):
             self.assertIn(rule, self.step2)
 
@@ -96,7 +96,8 @@ class ImplementDepthPass(unittest.TestCase):
         for rule in ('run the depth pass against the ticket', 'acceptance criteria, which are its measure',
                      'method and instrument a leading practitioner would use',
                      'rawest inputs', 'independent of you and the requester',
-                     'returns to Plan', 'inside the approved scope',
+                     'measure it anyway, do not certify it', 'return that criterion to Plan while the criteria that have one proceed',
+                     'inside the approved scope',
                      'follow-up proposals, not changes', 'not as personas',
                      'without a failed deciding probe'):
             self.assertIn(rule, self.step2)

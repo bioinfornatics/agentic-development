@@ -97,10 +97,14 @@ class ImplementDepthPass(unittest.TestCase):
                      'method and instrument a leading practitioner would use',
                      'rawest inputs', 'independent of you and the requester',
                      'measure it anyway, do not certify it', 'return that criterion to Plan while the criteria that have one proceed',
-                     'inside the approved scope',
+                     'Inside the approved scope',
                      'follow-up proposals, not changes', 'not as personas',
+                     'the cheapest method such a practitioner would accept as proof, not every available instrument',
                      'without a failed deciding probe'):
             self.assertIn(rule, self.step2)
+
+    def test_amb3_summary_needs_no_reference_load(self):
+        self.assertNotIn('ticket authoring reference defines the pass', self.step2)
 
     def test_amb3_pass_precedes_the_first_check(self):
         self.assertLess(self.step2.index('run the depth pass'),

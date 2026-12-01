@@ -72,6 +72,12 @@ Le grill mode parcourt chaque décision ouverte avec une réponse proposée jusq
 3. Chaque constat indique sévérité, critère, preuve et correction ; les constats bloquants passent par Iterate, et seuls les vérifications et angles concernés sont relancés.
 4. L'epic se clôt une fois ses critères vérifiés, les constats bloquants résolus et chaque suite assignée à un responsable et suivie, et seulement avec votre autorisation de clôture.
 
+## Viser plus haut sans dériver
+Les agents appliquent une passe de profondeur, adaptée du [tutoriel sur l'ambition](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) de Felix Rieseberg, à trois moments : quand Plan rédige une spécification, à chaque rédaction d'un ticket d'epic, de story ou de tâche, et quand Implement démarre un ticket, en prenant ses critères d'acceptation comme mesure.
+Ils se demandent quel résultat la demande sert, ce que le livrable doit permettre de faire, ce que ferait un praticien de premier plan et avec quelles méthodes, de quelle matière brute partir, et ce qui, en dehors d'eux-mêmes, prouvera que le résultat est juste.
+Une méthode plus profonde ou une vérification plus solide dans le périmètre approuvé s'applique directement. Une idée plus large, comme un instrument durable ou une cible ambitieuse, revient sous forme de proposition dans la question d'approbation ou d'un ticket de suivi ; rien hors du périmètre convenu n'est construit sans votre accord.
+Par exemple, pour *« corrige ce crash »*, l'agent le reproduit à partir du vrai rapport de crash, prouve la correction par un test qui échoue d'abord, et propose un suivi pour garder l'application sans crash.
+
 ## Juger et corriger sans changer les règles
 
 Figez le candidat et les critères avant le jugement. Les tests sont des preuves, pas une acceptation. Une indépendance requise mais indisponible reste une limite. Choisissez le mode de notation avant l'implémentation ; un score numérique demandé ne disparaît pas parce que la tâche est petite.

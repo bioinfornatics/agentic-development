@@ -37,13 +37,17 @@ class SmallChangePath(unittest.TestCase):
     def test_ac1_steps_collapse_the_phases_and_load_nothing_else(self):
         for rule in ('is its research', 'is its plan', 'observe it fail',
                      'minimal change', 'observe it pass',
-                     'Read no reference unless an action it governs arises'):
+                     'read no reference unless an action it governs arises outside that scope'):
             self.assertIn(rule, self.path)
 
     def test_ac2_exit_conditions(self):
         for rule in ('Leave this path for the workflow below',
                      'scope grows beyond one source file and its tests',
                      'a governed action arises',
+                     'already hold changes you did not make',
+                     'security-sensitive',
+                     'checks unrelated to the change already fail',
+                     "repository's instructions require task tracking",
                      'still fails after one correction'):
             self.assertIn(rule, self.path)
 
@@ -59,6 +63,12 @@ class SmallChangePath(unittest.TestCase):
             self.assertIn(clause, output)
             self.assertIn(clause, self.path)
         self.assertIn('verified by its check, not accepted', self.path)
+        for clause in ('among valid reversible options choose the one that best serves the user',
+                       'ask the most focused question and continue work that does not depend on the answer',
+                       'grants no permission'):
+            self.assertIn(clause.lower(), contract.lower())
+            self.assertIn(clause.lower(), self.path.lower())
+        self.assertIn('stand in for the shared contracts', self.path)
 
     def test_ac4_beads_notice_only_when_tracking_is_needed(self):
         notice = self.cycle.split('If the repository has no Beads workspace (Beads not adopted)', 1)[1][:300]

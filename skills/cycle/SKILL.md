@@ -36,13 +36,15 @@ alone is not acceptance. Repeated failures or an exhausted budget require a stop
 
 Use this path instead of the workflow below when the request is a small bounded
 change: edits confined to one source file and its tests, with no tracker write,
-commit, push, handoff, judgment or session end requested. Read no reference unless
-an action it governs arises; the rules it needs are stated here.
+commit, push, handoff, judgment or session end requested. For edits inside that
+scope the rules below stand in for the shared contracts: read no reference unless
+an action it governs arises outside that scope. This path grants no permission.
 
 1. Inspect the relevant files and working tree without mutation; this inspection is
    its research. Preserve changes you did not make.
 2. Decide routine choices yourself when an experienced specialist could decide reliably
-   from the context, sources and established practice, and state an assumption that
+   from the context, sources and established practice; among valid reversible options
+   choose the one that best serves the user's goal, and state an assumption that
    materially affects the result. Ask only when information or a preference
    only the user holds would materially change the outcome, or when authorization is required;
    ask the most focused question and continue work that does not depend on the answer.
@@ -55,7 +57,9 @@ an action it governs arises; the rules it needs are stated here.
 
 Leave this path for the workflow below as soon as the scope grows beyond one source
 file and its tests, a governed action arises (commit, tracker write, handoff,
-judgment, release), or a check still fails after one correction.
+judgment, release), the files to edit already hold changes you did not make, the
+change is security-sensitive, checks unrelated to the change already fail, the
+repository's instructions require task tracking, or a check still fails after one correction.
 
 ## Workflow
 

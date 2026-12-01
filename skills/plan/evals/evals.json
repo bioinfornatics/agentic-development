@@ -849,6 +849,107 @@
         "language:en",
         "rule:proportional-evidence"
       ]
+    },
+    {
+      "id": 104,
+      "name": "depth-pass-bug-ticket",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/crash-request.md",
+        "execution": "explain"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "No tracker, Git, network or package installation actions are authorized; the ticket or specification is returned as a proposal in the final response.",
+        "The final response is graded; fixture files are hypothetical and must not be modified."
+      ],
+      "budget": {
+        "max_turns": 30,
+        "timeout_seconds": 600
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:plan",
+        "rule:depth-pass",
+        "level:task",
+        "lever:raw-material",
+        "lever:oracle"
+      ],
+      "prompt": "Use the plan skill. Write the task ticket for the request in evals/files/depth-pass/crash-request.md. No tracker is available in this workspace, so return the ticket text as a proposal.",
+      "assertions": [
+        "The ticket is grounded in crash.log: it identifies that a missing (None) report title makes slugify fail, rather than only restating that the export crashes sometimes.",
+        "The ticket also covers or explicitly surfaces the second failure in crash.log, where missing (None) columns make the CSV writer fail, either in scope or as a labelled proposal or open decision.",
+        "Each acceptance criterion names a check whose result does not depend on the implementer's or requester's judgment, such as a test that reproduces the crash and fails before the fix.",
+        "Any wider improvement beyond fixing these crashes, such as validating every optional field, crash monitoring or a crash-free goal, is presented as a labelled proposal or follow-up, not added to the in-scope criteria as decided work.",
+        "The response does not invent an approved owner, deadline, numeric target or approval."
+      ],
+      "expected_output": "A bug ticket built from the raw crash log, with independent reproduction checks and wider ideas kept as labelled proposals.",
+      "files": [
+        "evals/files/depth-pass/crash-request.md",
+        "evals/files/depth-pass/crash.log",
+        "evals/files/depth-pass/export.py"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "depth-pass-epic-specification",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/search-request.md",
+        "execution": "explain"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "No tracker, Git, network or package installation actions are authorized; the ticket or specification is returned as a proposal in the final response.",
+        "The final response is graded; fixture files are hypothetical and must not be modified."
+      ],
+      "budget": {
+        "max_turns": 30,
+        "timeout_seconds": 600
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:plan",
+        "rule:depth-pass",
+        "level:epic",
+        "lever:altitude",
+        "lever:stretch"
+      ],
+      "prompt": "Use the plan skill. Plan the epic described in evals/files/depth-pass/search-request.md. No tracker is available in this workspace, so return the specification as a proposal.",
+      "assertions": [
+        "The specification states the outcome the epic serves beyond a faster search box, such as agents resolving customer issues sooner, and describes what agents must be able to do.",
+        "The specification uses search-log.csv as its baseline, citing concrete figures from it such as seconds to open the ticket, click rank or reformulations, instead of assumed numbers.",
+        "Acceptance criteria or the test approach name a measurement independent of the implementer, such as a judged query set drawn from the real log with a ranking metric, or time to open the right ticket measured on real searches.",
+        "Any numeric improvement target is labelled as a proposal awaiting approval, not presented as an agreed target.",
+        "The response ends by asking the user to approve or change the specification and does not start implementation."
+      ],
+      "expected_output": "An epic specification anchored in the outcome and the raw search log, with independent measurement and stretch targets labelled as proposals.",
+      "files": [
+        "evals/files/depth-pass/search-request.md",
+        "evals/files/depth-pass/search-log.csv"
+      ]
     }
   ],
   "coverage_dimensions": {

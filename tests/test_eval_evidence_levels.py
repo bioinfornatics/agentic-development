@@ -29,6 +29,8 @@ CURRENT_SUBSET = {
     ("cycle", "decision-autonomy-repo-convention"), ("cycle", "decision-autonomy-reversible-choice"),
     ("cycle", "decision-autonomy-established-practice"), ("cycle", "decision-autonomy-user-only-information"),
     ("cycle", "decision-autonomy-irreversible-data-choice"), ("judge", "epic-review-before-closure"),
+    ("plan", "depth-pass-bug-ticket"), ("plan", "depth-pass-epic-specification"),
+    ("implement", "depth-pass-criterion-without-oracle"), ("implement", "depth-pass-challenge-diagnosis"),
 }
 
 

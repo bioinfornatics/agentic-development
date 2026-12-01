@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Proportionality(unittest.TestCase):
     def test_roadmap_is_conditional_without_losing_scope(self):
-        text = (ROOT / 'skills/cycle/SKILL.md').read_text()
+        text = (ROOT / 'skills/cycle/SKILL.md').read_text() + (ROOT / 'skills/cycle/references/batch-coordination.md').read_text()
         self.assertIn('Propose a missing roadmap only', text)
         self.assertIn('decision-blocking', text)
         self.assertIn('do not expand a bounded investigation', text)

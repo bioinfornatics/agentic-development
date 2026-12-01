@@ -32,6 +32,12 @@ def action_section(text, heading_pattern):
     raise AssertionError('Missing governed action seam: ' + heading_pattern)
 
 
+def ref_section(name):
+    """A section of the cycle batch-coordination reference, read from cycle step 2."""
+    text = read_source('skills/cycle/references/batch-coordination.md')
+    return text.split('## ' + name, 1)[1].split('\n## ', 1)[0]
+
+
 class DeliverableFocusSourceContracts(unittest.TestCase):
     def setUp(self):
         self.cycle = read_source('skills/cycle/SKILL.md')
@@ -41,6 +47,15 @@ class DeliverableFocusSourceContracts(unittest.TestCase):
         self.focus = action_section(self.cycle, r'frame|recover|select.*slice')
         self.dispatch = action_section(self.cycle, r'dispatch|delegat')
         self.join = action_section(self.cycle, r'integrat')
+        # agentic-devlopment-gxf: batch rules live in a reference each step points to.
+        for section, marker in ((self.focus, 'references/batch-coordination.md'),
+                                (self.dispatch, 'batch coordination reference'),
+                                (self.join, 'batch coordination reference')):
+            self.assertIn(marker, section)
+        self.focus += '\n\n' + ref_section('Active epic and batch')
+        self.dispatch += '\n\n' + ref_section('Delegation and dispatch') + '\n\n' + ref_section('Integration-branch batch mode')
+        self.join += '\n\n' + ref_section('Worker integration')
+        self.cycle += '\n\n' + read_source('skills/cycle/references/batch-coordination.md')
         self.frontier = action_section(self.plan, r'build.*frontier|select.*frontier')
 
     def assert_policy(self, text, *concepts):

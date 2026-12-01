@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8SPGCC6N6ZWVC9D4902EKGP",
+  "strategy": "manual-commit",
+  "branch": "feature/58h-depth-pass",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "skills/implement/evals/evals.json",
+    "skills/implement/evals/files/depth-pass/export/__pycache__/export.cpython-314.pyc",
+    "skills/implement/evals/files/depth-pass/export/export.py",
+    "skills/implement/evals/files/depth-pass/export/test_export.py",
+    "skills/implement/evals/files/depth-pass/export/ticket.md",
+    "skills/implement/evals/files/depth-pass/login/__pycache__/login.cpython-314.pyc",
+    "skills/implement/evals/files/depth-pass/login/__pycache__/test_login.cpython-314.pyc",
+    "skills/implement/evals/files/depth-pass/login/login.py",
+    "skills/implement/evals/files/depth-pass/login/test_login.py",
+    "skills/implement/evals/files/depth-pass/login/ticket.md",
+    "skills/plan/evals/evals.json",
+    "skills/plan/evals/files/depth-pass/__pycache__/export.cpython-314.pyc",
+    "skills/plan/evals/files/depth-pass/crash-request.md",
+    "skills/plan/evals/files/depth-pass/crash.log",
+    "skills/plan/evals/files/depth-pass/export.py",
+    "skills/plan/evals/files/depth-pass/search-log.csv",
+    "skills/plan/evals/files/depth-pass/search-request.md",
+    "tests/test_eval_evidence_levels.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "api_call_count": 364
+  },
+  "redaction": {
+    "replacements": 28,
+    "layers": {
+      "betterleaks": 20,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 6,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

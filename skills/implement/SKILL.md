@@ -110,13 +110,13 @@ This is an agent instruction, not a runtime cache.
    proceed on authorized files with branch marked not applicable.
 
    Before the first check, run the depth pass against the ticket's acceptance
-   criteria, which are its measure: for each criterion name the method and instrument a leading
+   criteria, which are its measure (the ticket authoring reference defines the pass;
+   this summary suffices): for each criterion name the method and instrument a leading
    practitioner would use to meet and verify it, start from the rawest inputs (actual
    data, logs, code and behavior, not the ticket's summary) and confirm its oracle is
    independent of you and the requester. A criterion without such an oracle: measure it
    anyway, do not certify it, and return that criterion to Plan while the criteria that
-   have one proceed. Inside the approved scope, use the cheapest method such a practitioner
-   would accept as proof, not every available instrument; record ideas beyond it as
+   have one proceed. Deepen methods and evidence inside the approved scope; record ideas beyond it as
    follow-up proposals, not changes. Use fields for their methods, not as personas.
    Do not call a criterion infeasible without a failed deciding probe.
 

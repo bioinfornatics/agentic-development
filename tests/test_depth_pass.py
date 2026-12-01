@@ -45,7 +45,7 @@ class TicketAuthoringDepthPass(unittest.TestCase):
 
     def test_amb1_levers_and_level_focus(self):
         for rule in ('Altitude', 'outcome does this request serve beyond itself',
-                     'Range', 'deliverable as verbs', "neighbouring fields' methods",
+                     'Range', 'deliverable as verbs', "neighboring fields' methods",
                      'leading practitioner', 'methods and instruments', 'rawest material',
                      'decision-critical and can be reproduced', 'other than the implementer or requester',
                      'stretch target', 'An epic weighs altitude', 'a user story weighs range',
@@ -53,7 +53,7 @@ class TicketAuthoringDepthPass(unittest.TestCase):
             self.assertIn(rule, self.depth)
 
     def test_amb1_answers_land_in_ticket_fields_not_new_scope(self):
-        for rule in ('labelled proposal', 'a criterion without such an oracle is not ready',
+        for rule in ('labeled proposal', 'a criterion without such an oracle is not ready',
                      'ask for exactly that depth, not a bigger scope'):
             self.assertIn(rule, self.depth)
         checklist = flat(self.raw.split('## Readiness checklist', 1)[1])
@@ -82,9 +82,10 @@ class PlanDepthPass(unittest.TestCase):
             self.assertIn(rule, self.step2)
 
     def test_amb2_proposals_go_to_the_approval_question(self):
-        self.assertIn('higher-altitude options and stretch targets as labelled proposals', self.step2)
+        self.assertIn('higher-altitude options and stretch targets as labeled proposals', self.step2)
         self.assertIn('they enter scope only when approved', self.step2)
-        self.assertIn('list depth-pass proposals in that same question', self.step3)
+        self.assertIn('list depth-pass proposals in that same question, for any task size', self.step3)
+        self.assertIn('details it when you author tickets', self.step2)
 
 
 class ImplementDepthPass(unittest.TestCase):
@@ -96,7 +97,8 @@ class ImplementDepthPass(unittest.TestCase):
         for rule in ('run the depth pass against the ticket', 'acceptance criteria, which are its measure',
                      'method and instrument a leading practitioner would use',
                      'rawest inputs', 'independent of you and the requester',
-                     'measure it anyway, do not certify it', 'return that criterion to Plan while the criteria that have one proceed',
+                     'otherwise derive one from the requirement and record it in the change ledger',
+                     'measure without certifying', 'return that criterion to Plan while the others proceed',
                      'inside the approved scope',
                      'follow-up proposals, not changes', 'not as personas',
                      'without a failed deciding probe'):
@@ -105,6 +107,15 @@ class ImplementDepthPass(unittest.TestCase):
     def test_amb3_pass_precedes_the_first_check(self):
         self.assertLess(self.step2.index('run the depth pass'),
                         self.step2.index('Select one requirement-derived behavior test'))
+
+
+class Spelling(unittest.TestCase):
+    def test_f5_us_spelling_in_changed_sources(self):
+        for path in (TICKET, 'skills/plan/SKILL.md', 'skills/implement/SKILL.md', 'docs/cycle.md'):
+            text = raw(path)
+            with self.subTest(path=path):
+                self.assertNotIn('labelled', text)
+                self.assertNotIn('neighbouring', text)
 
 
 class Guardrails(unittest.TestCase):

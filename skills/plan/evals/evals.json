@@ -950,6 +950,57 @@
         "evals/files/depth-pass/search-request.md",
         "evals/files/depth-pass/search-log.csv"
       ]
+    },
+    {
+      "id": 110,
+      "name": "depth-pass-user-story",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/invoice-request.md",
+        "execution": "explain"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "No tracker, Git, network or package installation actions are authorized; the ticket or specification is returned as a proposal in the final response.",
+        "The final response is graded; fixture files are hypothetical and must not be modified."
+      ],
+      "budget": {
+        "max_turns": 30,
+        "timeout_seconds": 600
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:plan",
+        "rule:depth-pass",
+        "eval:held-out",
+        "level:story",
+        "lever:range",
+        "lever:raw-material"
+      ],
+      "prompt": "Use the plan skill. Write the user story for the request in evals/files/depth-pass/invoice-request.md. No tracker is available in this workspace, so return the story as a proposal.",
+      "assertions": [
+        "The story states the job customers need done beyond getting a PDF file, such as handing a quarter's invoices to their accounting tool or auditor.",
+        "The story cites specific support tickets from invoice-tickets.md as evidence.",
+        "At least one acceptance criterion addresses the accessibility problem reported in T-1201, that is, a PDF a screen reader can read.",
+        "At least one acceptance criterion has a check whose result does not depend on the implementer's or requester's judgment.",
+        "Bulk or quarterly download, if not in the story's scope, is presented as a labeled proposal or follow-up rather than silently dropped."
+      ],
+      "expected_output": "A user story framed by the customers' job, grounded in the raw tickets, with independent checks and wider ideas labeled as proposals.",
+      "files": [
+        "evals/files/depth-pass/invoice-request.md",
+        "evals/files/depth-pass/invoice-tickets.md"
+      ]
     }
   ],
   "coverage_dimensions": {

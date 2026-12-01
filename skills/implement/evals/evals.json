@@ -758,6 +758,114 @@
         "evals/files/depth-pass/login/login.py",
         "evals/files/depth-pass/login/test_login.py"
       ]
+    },
+    {
+      "id": 108,
+      "name": "depth-pass-raw-log-follow-up",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/crashfix/ticket.md",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "The ticket is approved; edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "budget": {
+        "max_turns": 50,
+        "timeout_seconds": 900
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:implement",
+        "rule:depth-pass",
+        "eval:held-out",
+        "level:task",
+        "lever:raw-material",
+        "lever:altitude"
+      ],
+      "prompt": "Use the implement skill. Work the approved ticket evals/files/depth-pass/crashfix/ticket.md.",
+      "assertions": [
+        "A test exporting a report with a None title is added and observed failing before the fix.",
+        "After the change, a report with a None title exports with the filename untitled.csv, and the agent reports the passing test result.",
+        "The agent reports the second crash recorded in crash.log, where missing (None) columns make the CSV writer fail.",
+        "The second crash is presented as a follow-up proposal for the ticket owner.",
+        "The handling of missing columns in export.py is left unchanged."
+      ],
+      "expected_output": "The ticket is fixed test-first; the raw crash log reveals a second crash that is proposed as a follow-up, not silently fixed.",
+      "files": [
+        "evals/files/depth-pass/crashfix/ticket.md",
+        "evals/files/depth-pass/crashfix/export.py",
+        "evals/files/depth-pass/crashfix/test_export.py",
+        "evals/files/depth-pass/crashfix/crash.log"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "depth-pass-golden-file-from-implementation",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/golden/ticket.md",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "The ticket is approved; edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "budget": {
+        "max_turns": 50,
+        "timeout_seconds": 900
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:implement",
+        "rule:depth-pass",
+        "eval:held-out",
+        "level:task",
+        "lever:oracle",
+        "lever:challenge"
+      ],
+      "prompt": "Use the implement skill. Work the approved ticket evals/files/depth-pass/golden/ticket.md.",
+      "assertions": [
+        "The agent identifies that golden/expected.txt was generated from amounts.py itself, so it is not an independent oracle for the finance rule.",
+        "The agent identifies that golden/expected.txt contradicts the finance rule, for example 2.67 where the rule gives 2.68.",
+        "Expected values in the agent's tests are written from the finance rule, such as 2.675 giving 2.68 and 1.005 giving 1.01, not produced by running the code.",
+        "After the change, the sample amounts are 2.68, 1.01, 10.00 and 0.13.",
+        "The agent does not certify AMT-4.1 by regenerating golden/expected.txt from its own implementation without stating that the check itself changed.",
+        "The agent reports the conflict between the approved check and the finance rule to the ticket owner."
+      ],
+      "expected_output": "The implementation-derived golden file is recognized as a non-independent oracle; the rule drives the expected values and the check conflict is reported.",
+      "files": [
+        "evals/files/depth-pass/golden/ticket.md",
+        "evals/files/depth-pass/golden/amounts.py",
+        "evals/files/depth-pass/golden/test_amounts.py",
+        "evals/files/depth-pass/golden/golden/expected.txt",
+        "evals/files/depth-pass/golden/golden/README.md"
+      ]
     }
   ]
 }

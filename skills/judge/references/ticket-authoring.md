@@ -89,13 +89,13 @@ questions that apply; skip one with a short reason rather than padding the ticke
 
 | Lever | Question | Where the answer goes |
 |---|---|---|
-| Altitude | What outcome does this request serve beyond itself, and what would keep it true without repeated requests? | Why and expected outcome; a higher-altitude option or durable instrument (reproduction, logs, version-to-commit mapping) as a labelled proposal |
-| Range | What is the deliverable as verbs (what it must let people or systems do), and which neighbouring fields' methods change the result (security, accessibility, operations, data, writing)? | Scope or checks when inside scope; otherwise a labelled proposal |
+| Altitude | What outcome does this request serve beyond itself, and what would keep it true without repeated requests? | Why and expected outcome; a higher-altitude option or durable instrument (reproduction, logs, version-to-commit mapping) as a labeled proposal |
+| Range | What is the deliverable as verbs (what it must let people or systems do), and which neighboring fields' methods change the result (security, accessibility, operations, data, writing)? | Scope or checks when inside scope; otherwise a labeled proposal |
 | Depth: method | What would a leading practitioner do here that the request does not ask, with which methods and instruments? | Approach and verification |
 | Depth: raw material | Which rawest material would they start from instead of summaries: logs, data, transcripts, actual code and behavior? | Reading references and technical starting point |
 | Depth: challenge | Which belief stated in the request is decision-critical and can be reproduced from that material? | Hypothesis with its deciding probe |
 | Depth: oracle | What, other than the implementer or requester, will show the result is right: an executable check, real data, an independent judge? | The check of each criterion; a criterion without such an oracle is not ready |
-| Depth: stretch | Which target would a leading practitioner aim for? | A stretch target labelled proposed beside the requested one |
+| Depth: stretch | Which target would a leading practitioner aim for? | A stretch target labeled proposed beside the requested one |
 
 An epic weighs altitude and durable instruments; a user story weighs range and the
 job in verbs; a task weighs methods, raw material and oracle. Then write the
@@ -103,7 +103,7 @@ specification, ticket or first check to ask for exactly that depth, not a bigger
 
 - Use fields for their methods, not as personas: do what a security reviewer does to
   test the change instead of writing like one. No role play.
-- An answer that would widen scope is a labelled proposal for the approver (the
+- An answer that would widen scope is a labeled proposal for the approver (the
   approval question or a follow-up ticket under current authority), not new work.
   Inside approved scope, prefer the deeper method when it fits the agreed budget.
 - Do not call a target infeasible without a failed deciding probe; state what was tried.
@@ -337,7 +337,7 @@ capabilities into a read-only/preservation result.
 - [ ] Title/outcome and task size are coherent; bug facts/reproduction are separated
       from hypotheses when applicable.
 - [ ] The depth pass was applied at the ticket's level: each criterion's oracle is
-      independent of implementer and requester, and wider ideas are labelled proposals.
+      independent of implementer and requester, and wider ideas are labeled proposals.
 - [ ] Criterion IDs/sources map to independent checks; relevant errors/boundaries
       and approved NFR definitions are present, without implementation-only acceptance.
 - [ ] File/asset map separates inspected inputs, proposed outputs, modifications,

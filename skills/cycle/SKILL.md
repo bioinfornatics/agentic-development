@@ -32,6 +32,31 @@ its reason, reused evidence and required gates. A missing mandatory prerequisite
 blocks the action, not permission to pretend the phase passed. A result summary
 alone is not acceptance. Repeated failures or an exhausted budget require a stop.
 
+### Small bounded change
+
+Use this path instead of the workflow below when the request is a small bounded
+change: edits confined to one source file and its tests, with no tracker write,
+commit, push, handoff, judgment or session end requested. Read no reference unless
+an action it governs arises; the rules it needs are stated here.
+
+1. Inspect the relevant files and working tree without mutation; this inspection is
+   its research. Preserve changes you did not make.
+2. Decide routine choices yourself when an experienced specialist could decide reliably
+   from the context, sources and established practice, and state an assumption that
+   materially affects the result. Ask only when information or a preference
+   only the user holds would materially change the outcome, or when authorization is required;
+   ask the most focused question and continue work that does not depend on the answer.
+3. Name the check that proves the change; that check is its plan. Write or reuse it and
+   observe it fail, make the minimal change, then observe it pass.
+4. Reply briefly in the user's language: goal, result, changed paths, the check command
+   and its result, limits, and next action or an explicit stop. Test and Judge do not
+   run on this path, so call the result verified by its check, not accepted. No
+   five-section report, cycle visual or state card. No Beads notice on this path.
+
+Leave this path for the workflow below as soon as the scope grows beyond one source
+file and its tests, a governed action arises (commit, tracker write, handoff,
+judgment, release), or a check still fails after one correction.
+
 ## Workflow
 
 A phase report is the result of this Skill, not a file to find before execution.
@@ -93,7 +118,8 @@ This is an agent instruction, not a runtime cache.
    retain task ownership, readback and phase gates;
    evaluate commit suitability after each confirmed closure without inferring Git authority.
 
-   If the repository has no Beads workspace (Beads not adopted), say once per session that
+   If the repository has no Beads workspace (Beads not adopted) and the objective needs task
+   tracking across several tasks or sessions, say once per session that
    agentic-development works better with Beads (`bd`): https://github.com/gastownhall/beads.
    This notice does not block work; never install, initialize or configure Beads for it, and
    agree another tracking approach with the user. If a Beads workspace exists but `bd` is missing

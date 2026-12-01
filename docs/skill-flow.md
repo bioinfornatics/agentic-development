@@ -35,7 +35,7 @@ flowchart TD
   halt([Stop: blocker, state card, restart prompt])
 ```
 
-Every phase verifies inputs and authority, works, integrates observations, then hands off or stops. A phase-only request or an unpermitted next action ends with the result, a YAML state card and a restart prompt.
+Every phase verifies inputs and authority, works, integrates observations, then hands off or stops. A phase-only request or an unpermitted next action ends with the result, a YAML state card and a restart prompt. A small bounded change (one source file and its tests, no commit, tracker write, handoff or judgment) stays in cycle: inspect, failing check, minimal change, passing check, brief reply; any governed action or wider scope returns to the full route.
 
 **Optional capabilities:** `task-authoring` (ticket text) and `domain-modeling` (domain terms, decision records) are not phases: the workflow completes without them. Each loads when a request matches its description or when a phase's conditional Load step names it; if absent, the caller applies its contained guidance. Each returns to its caller and never chains into a phase.
 

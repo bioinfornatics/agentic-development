@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8R8JTMVC3E6C2S914ZRDZNP",
+  "session_id": "20261130_6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-01T07:37:23.313964069Z",
+  "branch": "chore/beads-snapshot-gxf",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".beads/issues.jsonl"
+  ],
+  "agent": "Goose",
+  "model": "claude-opus-5-5",
+  "turn_id": "9f3bb81d5367",
+  "checkpoint_transcript_start": 653,
+  "transcript_lines_at_start": 653,
+  "compact_transcript_start": 361,
+  "token_usage": {
+    "input_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "api_call_count": 313
+  },
+  "redaction": {
+    "replacements": 8,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 6,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 18
+  }
+}

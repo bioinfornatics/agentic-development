@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8R70352W7ZCV38VYH6WY4FZ",
+  "session_id": "20261130_6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-01T07:09:40.848285513Z",
+  "branch": "feature/cycle-small-change-path",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "skills/cycle/SKILL.md",
+    "tests/test_small_change_path.py"
+  ],
+  "agent": "Goose",
+  "model": "claude-opus-5-5",
+  "turn_id": "9f3bb81d5367",
+  "checkpoint_transcript_start": 549,
+  "transcript_lines_at_start": 549,
+  "compact_transcript_start": 307,
+  "token_usage": {
+    "input_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "api_call_count": 290
+  },
+  "redaction": {
+    "replacements": 8,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 6,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 18
+  }
+}

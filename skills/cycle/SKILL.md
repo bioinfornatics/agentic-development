@@ -181,9 +181,10 @@ This is an agent instruction, not a runtime cache.
       check or exact-candidate proof under candidate identity; compare exact inputs
       before proof reuse. Treat old evidence as stale if related files or environment changed.
 
-   When working the active epic in batches, claiming batch tasks or switching the
-   active epic, read [batch coordination](references/batch-coordination.md) before
-   choosing or claiming work. Keep exactly one active epic; switch it only on an
+   When working the active epic in batches, claiming batch tasks, switching the
+   active epic, delegating to workers or using integration-branch batch mode, read
+   [batch coordination](references/batch-coordination.md) before choosing, claiming
+   or dispatching work. Keep exactly one active epic; switch it only on an
    explicit user decision.
 
    When only the epic review task of the active epic remains, route it to Judge in
@@ -219,7 +220,7 @@ This is an agent instruction, not a runtime cache.
 
    Use delegation only if available and useful, subject to required isolation or
    independence. Before dispatching workers or using integration-branch batch mode,
-   apply the batch coordination reference read in step 2.
+   apply the batch coordination reference named in step 2, reading it first if needed.
 
    Before Judge, freeze the candidate, checklist and evidence index; recommend a
    fresh context and prepare the handoff. Do not auto-commit before accepted closure. If no independent

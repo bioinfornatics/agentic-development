@@ -121,7 +121,7 @@ class IntegrationBranchMode(unittest.TestCase):
     def test_opt_in_and_every_git_action_gated(self):
         text = flat(read('skills/cycle/SKILL.md') + read('skills/cycle/references/batch-coordination.md'))
         mode = flat(read('skills/cycle/references/batch-coordination.md')).split('Integration-branch batch mode is optional', 1)[1]
-        mode = 'Integration-branch batch mode is optional' + mode
+        mode = 'Integration-branch batch mode is optional' + mode.split('## Worker integration', 1)[0]
         for rule in ('optional', 'default above stays non-mutating', 'current scoped authority',
                      'creating the integration branch', 'removing each worktree',
                      'each worker commit', 'each merge or rebase that brings the integration tip',

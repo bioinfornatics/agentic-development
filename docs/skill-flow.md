@@ -35,7 +35,7 @@ flowchart TD
   halt([Stop: blocker, state card, restart prompt])
 ```
 
-Every phase verifies inputs and authority, works, integrates observations, then hands off or stops. A phase-only request or an unpermitted next action ends with the result, a YAML state card and a restart prompt.
+Every phase verifies inputs and authority, works, integrates observations, then hands off or stops. A phase-only request or an unpermitted next action ends with the result, a YAML state card and a restart prompt. A small bounded change (one source file and its tests, no commit, tracker write, handoff or judgment) stays in cycle: inspect, failing check, minimal change, passing check, brief reply; any governed action or wider scope returns to the full route.
 
 **Optional capabilities:** `task-authoring` (ticket text) and `domain-modeling` (domain terms, decision records) are not phases: the workflow completes without them. Each loads when a request matches its description or when a phase's conditional Load step names it; if absent, the caller applies its contained guidance. Each returns to its caller and never chains into a phase.
 
@@ -60,7 +60,7 @@ Every phase verifies inputs and authority, works, integrates observations, then 
 
 | Skill | Notable conditional reads | Tools it may use |
 |---|---|---|
-| cycle | Beads integration or initialization, authorization and review policy, requirements baseline, judgment rubric, candidate identity, state template | `bd`, branch/status inventory, delegation, observed session/checkpoint links if Entire is integrated |
+| cycle | Beads integration or initialization, batch coordination (epic batches, delegation), authorization and review policy, requirements baseline, judgment rubric, candidate identity, state template | `bd`, branch/status inventory, delegation, observed session/checkpoint links if Entire is integrated |
 | research | Delegated investigation, clarification interview (grill mode on request or accepted plan offer), root-cause investigation, state of the art, reuse decision, knowledge pointers, readiness review | Workers: find files, analyze code, find patterns, optional state of the art; reproduction probes; `domain-modeling` for disputed terms or decision records |
 | plan | Requirements baseline, review policy, judgment rubric, specification template (with its epic review section), plan readiness review | `task-authoring` for authorized ticket writes, `domain-modeling` for new or disputed terms and decision records, `bd dep add`, readback |
 | implement | Candidate identity, test value, commit report | Project test runners, `candidate_identity.py`; branch, worktree or commit only with current authority |

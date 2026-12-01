@@ -1,0 +1,11 @@
+/compact
+
+---
+
+avant de faire la version 10 dernière amélioration, l'objectif est de rapporté les améliorations de prompt et dans notre cas les skills évoqué par lefix dans son article https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
+lit l'article et explique selon quels sont les conséquences dans le projet, applique toi a toi meme le prompt de felix pour cette tache
+
+---
+
+ok je dirais que le prompt de felix pourrait arriver a différent moment du workflow, dans la phase plan, pour creation de n'importe quel ticket epics/us/tasks ... lors du traitement d'un ticket et utilisant les acceptance criteria comme mesure
+go améliore en econqéquence les skills afin qu'a final l'experience agentic developpeur DX soit améliorer car les agents sont plus efficaces

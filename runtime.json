@@ -1,1 +1,1 @@
-{"dependencies":[],"entrypoint":"scripts/observe.pyz","format_version":1,"install_build":false,"interpreter":"Python >=3.10","language":"python","mode":"stdlib-zipapp","native":"not-promised","source_sha256":"0956533b070327876be7e5f9df37966de988b0786165443789a4aaa17b5d5a5a"}
+{"dependencies":[],"entrypoint":"scripts/observe.pyz","format_version":1,"install_build":false,"interpreter":"Python >=3.10","language":"python","mode":"stdlib-zipapp","native":"not-promised","source_sha256":"6499032f060cab52f500b32110cda1261f02e1a9a462a5cf07b109e5f4352023"}

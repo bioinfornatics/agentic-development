@@ -30,9 +30,9 @@ Goal / need → Research → Plan → Implement → Test → Judge → Scoped ac
 **`cycle` coordinates these transitions:** it selects the needed phase, verifies prerequisites, and prepares resumable handoffs.
 Keep requirements, decisions, and restart context explicit; make small, reviewable changes; separate test results from acceptance and report missing evidence. Use the whole cycle or the phase your task needs. These are agent instructions, not an enforcement engine or a guarantee of correct software.
 
-Install: `goose plugin install https://github.com/bioinfornatics/agentic-development.git`.
-Check: `goose skills list` — the generated candidate should expose exactly nine Skills: seven phases plus optional task-authoring and domain-modeling, no evaluation fixtures.
-Update: `goose plugin update agentic-development`. See [Goose Plugins](https://goose-docs.ai/docs/guides/context-engineering/plugins) and [Agent Skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills).
+Install on Goose: `goose plugin install https://github.com/bioinfornatics/agentic-development.git`. On Claude Code: `claude plugin marketplace add bioinfornatics/agentic-development`, then `claude plugin install agentic-development@agentic-development`.
+Check: `goose skills list` or `claude plugin details agentic-development@agentic-development` — the generated candidate should expose exactly nine Skills: seven phases plus optional task-authoring and domain-modeling, no evaluation fixtures.
+Update: `goose plugin update agentic-development`, or `claude plugin marketplace update agentic-development` then `claude plugin update agentic-development@agentic-development`. See [Goose Plugins](https://goose-docs.ai/docs/guides/context-engineering/plugins) and [Agent Skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills).
 ### Optional capabilities
 The seven development phases remain Cycle, Research, Plan, Implement, Test, Judge and Iterate. `agentic-development:task-authoring` creates or repairs readable tickets from established scope and returns verified tracker readback or an explicit proposal.
 Load it conditionally through the host's Skill loader only for creation/repair, not routine reads, claims, updates or closure. It stops and returns to its caller. Individual phases retain full contained ticket guidance as a direct-reading fallback when this optional capability is absent; normal use does not load both routes.

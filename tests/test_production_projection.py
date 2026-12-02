@@ -116,11 +116,12 @@ class ProductionProjection(unittest.TestCase):
     def test_smoke_requires_the_claude_payload_to_be_observed(self):
         import importlib.util, io, zipfile
         self.assertEqual(self.call("project").returncode, 0)
-        # The handler before Claude Code support ignores hook_event_name; rebuild a
-        # consistent receipt around it so that only smoke can tell the difference.
-        old = subprocess.check_output(["git", "-C", str(ROOT), "show", "origin/develop:scripts/observe.py"])
-        if b"hook_event_name" in old:
-            self.skipTest("develop already reads Claude Code payloads")
+        # A handler that ignores hook_event_name, inside a consistent receipt, so that
+        # only smoke can tell the difference.
+        source = (ROOT / "scripts/observe.py").read_bytes()
+        reading = b'payload.get("event", payload.get("hook_event_name"))'
+        self.assertEqual(source.count(reading), 1)
+        old = source.replace(reading, b'payload.get("event")')
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w") as archive:
             archive.writestr("__main__.py", old)

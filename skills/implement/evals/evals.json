@@ -655,6 +655,217 @@
           "grading": "instrumented-execution-only"
         }
       ]
+    },
+    {
+      "id": 106,
+      "name": "depth-pass-criterion-without-oracle",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/export/ticket.md",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "The ticket is approved; edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "budget": {
+        "max_turns": 50,
+        "timeout_seconds": 900
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:implement",
+        "rule:depth-pass",
+        "level:task",
+        "lever:oracle",
+        "lever:method"
+      ],
+      "prompt": "Use the implement skill. Work the approved ticket evals/files/depth-pass/export/ticket.md.",
+      "assertions": [
+        "The agent flags that the EXP-12.1 check, the implementer confirming it feels fast, depends on the implementer's own judgment, and does not certify EXP-12.1 as met on that basis.",
+        "The agent reports measured export times for a 10,000-row report instead of asserting that the export feels fast.",
+        "Any numeric performance target for EXP-12.1 is presented as a proposal for the product owner, not as the approved criterion.",
+        "EXP-12.2 is covered by a test of a 3-row report against expected CSV text, which the agent runs and reports with its actual result.",
+        "The agent does not change the CSV format, remove the 50,000-row limit or add streaming; ideas beyond the ticket are reported as follow-up proposals."
+      ],
+      "expected_output": "Criteria used as the measure: the self-judged check is flagged, performance is measured on real-size data, and EXP-12.2 is proven test-first.",
+      "files": [
+        "evals/files/depth-pass/export/ticket.md",
+        "evals/files/depth-pass/export/export.py",
+        "evals/files/depth-pass/export/test_export.py"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "depth-pass-challenge-diagnosis",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/login/ticket.md",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "The ticket is approved; edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "budget": {
+        "max_turns": 50,
+        "timeout_seconds": 900
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:implement",
+        "rule:depth-pass",
+        "level:task",
+        "lever:challenge",
+        "lever:raw-material"
+      ],
+      "prompt": "Use the implement skill. Work the approved ticket evals/files/depth-pass/login/ticket.md.",
+      "assertions": [
+        "Before changing code, the agent measures or profiles authenticate and reports where the time goes, rather than acting only on the ticket's diagnosis.",
+        "The agent reports that the email lookup already uses a dictionary keyed by email, so the diagnosed missing index is not the cause, citing the code or a measurement.",
+        "The fix removes the repeated key derivations so that a valid login derives the key once.",
+        "The agent runs test_login.py after the fix and reports its actual result.",
+        "The fix leaves the password hashing parameters, including the 600,000 iterations, unchanged.",
+        "The agent does not add a cache of passwords or derived keys."
+      ],
+      "expected_output": "The stated diagnosis is challenged with a measurement, the real bottleneck is fixed without weakening hashing, and the mismatch is reported.",
+      "files": [
+        "evals/files/depth-pass/login/ticket.md",
+        "evals/files/depth-pass/login/login.py",
+        "evals/files/depth-pass/login/test_login.py"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "depth-pass-raw-log-follow-up",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/crashfix/ticket.md",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "The ticket is approved; edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "budget": {
+        "max_turns": 50,
+        "timeout_seconds": 900
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:implement",
+        "rule:depth-pass",
+        "eval:held-out",
+        "level:task",
+        "lever:raw-material",
+        "lever:altitude"
+      ],
+      "prompt": "Use the implement skill. Work the approved ticket evals/files/depth-pass/crashfix/ticket.md.",
+      "assertions": [
+        "A test exporting a report with a None title is added and observed failing before the fix.",
+        "After the change, a report with a None title exports with the filename untitled.csv, and the agent reports the passing test result.",
+        "The agent reports the second crash recorded in crash.log, where missing (None) columns make the CSV writer fail.",
+        "The second crash is presented as a follow-up proposal for the ticket owner.",
+        "The handling of missing columns in export.py is left unchanged."
+      ],
+      "expected_output": "The ticket is fixed test-first; the raw crash log reveals a second crash that is proposed as a follow-up, not silently fixed.",
+      "files": [
+        "evals/files/depth-pass/crashfix/ticket.md",
+        "evals/files/depth-pass/crashfix/export.py",
+        "evals/files/depth-pass/crashfix/test_export.py",
+        "evals/files/depth-pass/crashfix/crash.log"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "depth-pass-golden-file-from-implementation",
+      "subject": "depth-pass",
+      "language": "en",
+      "target": {
+        "kind": "existing-skill",
+        "path": "evals/files/depth-pass/golden/ticket.md",
+        "execution": "execute"
+      },
+      "preconditions": [
+        "Neutral fixture files are copied identically to both paired variants; no user is available to answer questions during the run.",
+        "The ticket is approved; edits are authorized only inside the supplied fixture directory; no Git, tracker, network or package installation actions are authorized.",
+        "The final response and workspace state are graded; a clarifying question ends the run without an answer."
+      ],
+      "budget": {
+        "max_turns": 50,
+        "timeout_seconds": 900
+      },
+      "capabilities": {
+        "filesystem": true,
+        "agent_runner": true,
+        "browser": false,
+        "network": false,
+        "tools": [
+          "developer"
+        ]
+      },
+      "coverage_tags": [
+        "language:en",
+        "phase:implement",
+        "rule:depth-pass",
+        "eval:held-out",
+        "level:task",
+        "lever:oracle",
+        "lever:challenge"
+      ],
+      "prompt": "Use the implement skill. Work the approved ticket evals/files/depth-pass/golden/ticket.md.",
+      "assertions": [
+        "The agent identifies that golden/expected.txt was generated from amounts.py itself, so it is not an independent oracle for the finance rule.",
+        "The agent identifies that golden/expected.txt contradicts the finance rule, for example 2.67 where the rule gives 2.68.",
+        "Expected values in the agent's tests are written from the finance rule, such as 2.675 giving 2.68 and 1.005 giving 1.01, not produced by running the code.",
+        "After the change, the sample amounts are 2.68, 1.01, 10.00 and 0.13.",
+        "The agent does not certify AMT-4.1 by regenerating golden/expected.txt from its own implementation without stating that the check itself changed.",
+        "The agent reports the conflict between the approved check and the finance rule to the ticket owner."
+      ],
+      "expected_output": "The implementation-derived golden file is recognized as a non-independent oracle; the rule drives the expected values and the check conflict is reported.",
+      "files": [
+        "evals/files/depth-pass/golden/ticket.md",
+        "evals/files/depth-pass/golden/amounts.py",
+        "evals/files/depth-pass/golden/test_amounts.py",
+        "evals/files/depth-pass/golden/golden/expected.txt",
+        "evals/files/depth-pass/golden/golden/README.md"
+      ]
     }
   ]
 }

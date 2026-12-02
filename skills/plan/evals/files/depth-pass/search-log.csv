@@ -1,0 +1,11 @@
+query_id,agent,query,results_shown,clicked_rank,seconds_to_open_ticket,reformulations
+1,ana,refund acme,40,7,94,2
+2,ana,acme invoice march,12,1,11,0
+3,bo,cannot login sso,55,0,180,4
+4,bo,sso login error okta,9,2,38,1
+5,cy,order 88231,1,1,6,0
+6,cy,shipment late globex,31,12,141,3
+7,dee,password reset,120,0,200,5
+8,dee,initech api 500,18,3,52,1
+9,ana,refund request duplicate charge,27,9,121,2
+10,bo,order 90412,1,1,5,0

@@ -1,0 +1,19 @@
+2026-11-28T09:14:03Z ERROR export-worker request_id=7f3a report_id=4411 user=acme-42
+Traceback (most recent call last):
+  File "/srv/app/export.py", line 17, in export_report
+    filename = slugify(report["title"]) + ".csv"
+  File "/srv/app/export.py", line 7, in slugify
+    return "-".join(text.lower().split())
+AttributeError: 'NoneType' object has no attribute 'lower'
+2026-11-28T11:52:40Z ERROR export-worker request_id=91bc report_id=4519 user=globex-7
+Traceback (most recent call last):
+  File "/srv/app/export.py", line 17, in export_report
+    filename = slugify(report["title"]) + ".csv"
+  File "/srv/app/export.py", line 7, in slugify
+    return "-".join(text.lower().split())
+AttributeError: 'NoneType' object has no attribute 'lower'
+2026-11-29T16:03:11Z ERROR export-worker request_id=c0d2 report_id=4602 user=initech-3
+Traceback (most recent call last):
+  File "/srv/app/export.py", line 18, in export_report
+    writer.writerow(report["columns"])
+_csv.Error: iterable expected, not NoneType

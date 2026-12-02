@@ -91,6 +91,14 @@ This is an agent instruction, not a runtime cache.
    Separate mock/local acceptance from installed-package,
    real-provider or production requirements. Keep open criteria visible.
 
+   Apply the depth pass to the specification and to every epic, user story or task
+   you draft (the [ticket authoring table](references/ticket-authoring.md#depth-pass)
+   details it when you author tickets): state the outcome
+   the request serves beyond its literal deliverable, the job in verbs, the practitioner methods and raw material,
+   and for each decision-critical criterion an oracle other than the implementer or
+   requester. Keep higher-altitude options and stretch targets as labeled proposals;
+   they enter scope only when approved.
+
    When defining an epic, plan its adversarial review: fill the Epic review section of
    the specification template and, when tracker
    writes are authorized, create one epic review task blocked by every implementation
@@ -139,7 +147,8 @@ This is an agent instruction, not a runtime cache.
    and stop; do not hand off to Implement until the user or designated owner approves.
    When the specification covers an epic or a user story, or the plan records
    specialist-decided assumptions, ADR candidates or nonblocking open questions, offer grill mode
-   in that same approval question: approve, change, or grill it first. A small task
+   in that same approval question: approve, change, or grill it first. Also list
+   depth-pass proposals in that same question, for any task size, so each is accepted or declined. A small task
    with clear criteria and no recorded assumption gets the approval question alone.
    The user decides whether to spend time on grill mode; never run grill mode unasked.
 

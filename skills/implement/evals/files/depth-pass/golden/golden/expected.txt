@@ -1,0 +1,4 @@
+consulting;2.67
+hosting;1.00
+licence;10.00
+support;0.12

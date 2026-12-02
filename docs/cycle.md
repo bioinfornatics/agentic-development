@@ -72,6 +72,12 @@ Grill mode walks every open decision with a proposed answer until you confirm th
 3. Each finding states severity, criterion, evidence and fix; blocking findings go through Iterate, and only the affected checks and lenses rerun.
 4. The epic closes once its criteria are verified, blocking findings are resolved and every follow-up has an owner and a tracking item, and only with your closure authority.
 
+## Aim higher without drifting
+Agents apply a depth pass, adapted from Felix Rieseberg's [ambition tutorial](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/), at three moments: when Plan drafts a specification, whenever an epic, story or task ticket is written, and when Implement starts a ticket, with its acceptance criteria as the measure.
+They ask what outcome the request serves, what the deliverable must let people do, what a leading practitioner would do and with which methods, which raw material to start from, and what other than themselves will show the result is right.
+A deeper method or a stronger check inside the approved scope is simply applied. A wider idea, such as a durable instrument or a stretch target, comes back as a proposal in the approval question or a follow-up ticket; nothing outside the agreed scope is built without your approval.
+For example, for *"fix this crash"* the agent reproduces it from the real crash report, proves the fix with a test that fails first, and proposes a follow-up to keep the app crash-free.
+
 ## Judge and correct without changing the rules
 
 Freeze the candidate and criteria before judgment. Tests are evidence, not acceptance. Required but unavailable independence remains a limit. Choose the scoring mode before implementation; a requested numerical score does not disappear because the task is small.

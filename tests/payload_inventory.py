@@ -181,6 +181,9 @@ def inventory(root):
                     shared = chr(36) + "{PLUGIN_ROOT:-" + chr(36) + "{CLAUDE_PLUGIN_ROOT}}/"
                     if len(tokens) == 4 and tokens[2:] == ["||", "true"]:
                         prefix, tokens = shared, tokens[:2]
+                        # Tokens lose quoting: require the exact text, so "||" stays an operator.
+                        if command != 'python3 "' + tokens[1] + '" || true':
+                            raise InventoryError("unsupported-runtime-command")
                     else:
                         prefix = chr(36) + "{PLUGIN_ROOT}/"
                     local = [token[len(prefix):] for token in tokens if token.startswith(prefix)]

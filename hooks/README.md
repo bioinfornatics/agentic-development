@@ -1,4 +1,4 @@
-# Plugin Goose hooks
+# Plugin hooks for Goose and Claude Code
 
 Skills and hooks belong to the same plugin: rules are in
 hooks/hooks.json and the handler in scripts/observe.py. Goose and Claude Code
@@ -10,8 +10,14 @@ Each action runs `python3 "${PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT}}/scripts/observe
 Goose runs it with `sh -c` and `PLUGIN_ROOT` in the environment. Claude Code
 replaces the literal `${CLAUDE_PLUGIN_ROOT}` placeholder before running it.
 `|| true` makes every failure exit 0, including a missing interpreter or handler.
-Without it, Claude Code would treat a failing Stop hook (exit 2) as a request to
-keep going, and would never let the session stop.
+Without it, a missing handler makes python3 exit 2, which Claude Code reads on
+Stop as a request to keep the session going.
+
+Goose's `PLUGIN_ROOT` comes first. If it is set in the environment Claude Code
+runs in, it replaces the plugin path there too, and observation stops silently.
+The substituted path sits inside `${...}` in double quotes. A plugin directory
+whose path holds `}`, `$` or a backtick is not supported. Claude Code's own
+plugin cache paths hold none of these characters.
 
 Each host ignores the events it does not know. Claude Code warns about
 AfterFileEdit, AfterShellExecution and PreToolUseResult and skips them. Goose never

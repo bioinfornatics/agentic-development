@@ -184,7 +184,9 @@ def smoke(output):
             input=data, capture_output=True, cwd=output, env=env, timeout=3)
         if result.returncode != 0 or result.stdout or len(result.stderr) > 2048:
             raise ValueError("runtime smoke failed")
-        json.loads(result.stderr.decode().split(" ", 1)[1])
+        record = json.loads(result.stderr.decode().split(" ", 1)[1])
+        if b"hook_event_name" in data and record.get("status") != "observed":
+            raise ValueError("runtime smoke failed")
 
 
 def main():

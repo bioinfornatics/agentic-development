@@ -113,6 +113,27 @@ class ProductionProjection(unittest.TestCase):
                 path.write_bytes(data)
         self.assertEqual(self.call("smoke").returncode, 0)
 
+    def test_smoke_requires_the_claude_payload_to_be_observed(self):
+        import importlib.util, io, zipfile
+        self.assertEqual(self.call("project").returncode, 0)
+        # The handler before Claude Code support ignores hook_event_name; rebuild a
+        # consistent receipt around it so that only smoke can tell the difference.
+        old = subprocess.check_output(["git", "-C", str(ROOT), "show", "origin/develop:scripts/observe.py"])
+        if b"hook_event_name" in old:
+            self.skipTest("develop already reads Claude Code payloads")
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as archive:
+            archive.writestr("__main__.py", old)
+        (self.out / "scripts/observe.pyz").write_bytes(buf.getvalue())
+        spec = importlib.util.spec_from_file_location("production", CLI)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        receipt = json.loads((self.out / "distribution.json").read_text())
+        receipt["files"] = module.records(self.out)
+        (self.out / "distribution.json").write_bytes(module.encode(receipt))
+        self.assertEqual(self.call("verify").returncode, 0)
+        self.assertNotEqual(self.call("smoke").returncode, 0)
+
     def test_unsafe_destination_is_rejected_before_write(self):
         target = Path(self.temp.name) / "target"
         target.mkdir()

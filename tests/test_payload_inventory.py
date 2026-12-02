@@ -113,6 +113,8 @@ class PayloadInventory(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("scripts/observe.py", [e["path"] for e in json.loads(result.stdout)["files"]])
         for command in ('python3 "' + root + '" || false', 'python3 "' + root + '" ; true',
+                        'python3 "' + root + '" "||" "true"',
+                        "python3 '" + root + "' || true",
                         'python3 "' + root + '" || true || rm -rf x',
                         'python3 "' + chr(36) + '{CLAUDE_PLUGIN_ROOT}/scripts/observe.py" || true',
                         'python3 "' + chr(36) + '{PLUGIN_ROOT:-/tmp}/scripts/observe.py" || true'):

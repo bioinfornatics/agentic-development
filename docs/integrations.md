@@ -73,12 +73,13 @@ Verify its configuration and agent integration. Report only sessions
 and checkpoints actually observed; if it is unavailable, explain why.
 Do not invent a link to a commit or add a fake trailer.
 
-## Goose hooks: observe events
+## Goose and Claude Code hooks: observe events
 
-Hooks execute local scripts. Reread the Goose documentation and test
+Hooks execute local scripts. Reread the host's documentation and test
 the version actually used, rather than assuming support from the standard.
 The plugin groups its rules in **hooks/hooks.json** and their handler in
-**scripts/observe.py**, alongside its skills. No adapter or second manifest.
+**scripts/observe.py**, alongside its skills. Goose and Claude Code read the same
+rules; no hook can block either host. No adapter or second set of rules.
 The observer does not modify Git, Beads or Entire. It observes events and report
 structure without judging content. Source presence is not an installation.
 Before activation, review scripts, dependencies, privacy and configuration;
@@ -87,7 +88,7 @@ consult the [hook guide](../hooks/README.md).
 Do not confuse an observation hook with a security safeguard, independent
 acceptance or an automatic session launcher.
 
-Reference: [official Goose hook documentation](https://goose-docs.ai/docs/guides/context-engineering/hooks).
+References: [Goose hooks](https://goose-docs.ai/docs/guides/context-engineering/hooks), [Claude Code hooks](https://code.claude.com/docs/en/hooks).
 
 ## Evaluate a commit after task closure
 

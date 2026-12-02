@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize Goose hook payloads without enforcing workflow policy.
+"""Summarize Goose and Claude Code hook payloads without enforcing workflow policy.
 
 The public interface is one JSON value on stdin and one ``goose-observer``
 diagnostic line on stderr. Stdout stays empty and handled inputs return exit 0.
@@ -59,10 +59,13 @@ class ObservationRecord(TypedDict, total=False):
 
 MAX_INPUT: int = 1048576
 EVENTS: set[str] = {"SessionStart", "SessionEnd", "Stop", "AfterFileEdit", "AfterShellExecution",
-          "PostToolUseFailure", "PreToolUseResult"}
+          "PostToolUseFailure", "PreToolUseResult", "PostToolUse"}
 TOOLS: set[str] = {"shell", "write", "edit", "tree", "read_image"}
 # Explicit compatibility aliases only; never strip arbitrary extension namespaces.
 TOOL_ALIASES: dict[str, str] = {"developer__" + name: name for name in ("shell", "write", "edit")}
+# Claude Code's built-in tool names, reduced to the same canonical tools.
+TOOL_ALIASES.update({"Bash": "shell", "Write": "write", "Edit": "edit", "MultiEdit": "edit",
+                     "NotebookEdit": "edit"})
 
 
 def fingerprint(value: object) -> str | None:
@@ -140,14 +143,18 @@ def report_structure(message: str) -> ReportStructure:
 def summarize(payload: object) -> ObservationRecord:
     """Reduce an untrusted decoded JSON value to allowlisted diagnostic metadata.
 
+    Goose names the event ``event`` and the call ``tool_call_id``; Claude Code names
+    them ``hook_event_name`` and ``tool_use_id``. ``event`` wins when both are present.
     Reject nonobjects and unsupported events. Optional fields are checked at runtime;
     unknown tool names are reduced to ``other``. PreToolUseResult records an existing
     host decision; Stop inspects headings only when its assistant message is text.
     Raw identifiers, tool arguments/results, prompts, paths and reasons are omitted.
     """
-    if not isinstance(payload, dict) or not isinstance(payload.get("event"), str) or payload["event"] not in EVENTS:
+    if not isinstance(payload, dict):
         return {"mode": "observation-only", "status": "ignored", "code": "unsupported-payload"}
-    event = payload["event"]
+    event = payload.get("event", payload.get("hook_event_name"))
+    if not isinstance(event, str) or event not in EVENTS:
+        return {"mode": "observation-only", "status": "ignored", "code": "unsupported-payload"}
     record: ObservationRecord = {"mode": "observation-only", "status": "observed", "event": event,
               "session_ref": fingerprint(payload.get("session_id"))}
     if "tool_name" in payload:
@@ -156,6 +163,8 @@ def summarize(payload: object) -> ObservationRecord:
         record["tool"] = canonical if canonical in TOOLS else "other"
     if "tool_call_id" in payload:
         record["call_ref"] = fingerprint(payload.get("tool_call_id"))
+    elif "tool_use_id" in payload:
+        record["call_ref"] = fingerprint(payload.get("tool_use_id"))
     if event == "PreToolUseResult":
         decision = payload.get("decision")
         record["host_decision"] = decision if decision in ("allow", "deny") else "unknown"

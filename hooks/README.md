@@ -1,7 +1,32 @@
-# Plugin Goose hooks
+# Plugin hooks for Goose and Claude Code
 
 Skills and hooks belong to the same plugin: rules are in
-hooks/hooks.json and the handler in scripts/observe.py. No second manifest.
+hooks/hooks.json and the handler in scripts/observe.py. Goose and Claude Code
+read the same file, so it carries no second set of rules.
+
+## Run on Goose and Claude Code
+
+Each action runs `python3 "${PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT}}/scripts/observe.py" || true`.
+Goose runs it with `sh -c` and `PLUGIN_ROOT` in the environment. Claude Code
+replaces the literal `${CLAUDE_PLUGIN_ROOT}` placeholder before running it.
+`|| true` makes every failure exit 0, including a missing interpreter or handler.
+Without it, a missing handler makes python3 exit 2, which Claude Code reads on
+Stop as a request to keep the session going.
+
+Goose's `PLUGIN_ROOT` comes first. If it is set in the environment Claude Code
+runs in, it replaces the plugin path there too, and observation stops silently.
+The substituted path sits inside `${...}` in double quotes. A plugin directory
+whose path holds `}`, `$` or a backtick is not supported. Claude Code's own
+plugin cache paths hold none of these characters.
+
+Each host ignores the events it does not know. Claude Code warns about
+AfterFileEdit, AfterShellExecution and PreToolUseResult and skips them. Goose never
+matches the PostToolUse rule, which names only Claude Code's tools: Bash, Write,
+Edit, MultiEdit and NotebookEdit. The handler reads Goose's `event` and
+`tool_call_id`, or Claude Code's `hook_event_name` and `tool_use_id`, and reduces
+both hosts' tool names to shell, write and edit. Claude Code reads the generated
+`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, which
+tools/production.py derives from plugin.json.
 
 ## Understand what is observed
 
@@ -13,9 +38,11 @@ hooks/hooks.json and the handler in scripts/observe.py. No second manifest.
 | AfterShellExecution | Successful command, without the command or raw result |
 | PostToolUseFailure | Failure of a shell, write or edit tool |
 | PreToolUseResult | The host's decision for these tools, without modifying it |
+| PostToolUse | Claude Code only: a successful Bash, Write or edit tool call, without its input or result |
 
 The filter for PreToolUseResult and PostToolUseFailure events is exact:
-`^(developer__)?(shell|write|edit)$`. It accepts the short names documented by current
+`^((developer__)?(shell|write|edit)|Bash|Edit|MultiEdit|NotebookEdit|Write)$`. It accepts
+Claude Code's five built-in tool names, and the short names documented by current
 Goose and only their three explicit `developer__` aliases, found in the creator's
 older documentation. The handler normalizes these aliases to shell,
 write and edit. Other namespaces and suffixes remain excluded; stripping any

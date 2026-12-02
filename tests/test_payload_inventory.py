@@ -103,6 +103,25 @@ class PayloadInventory(unittest.TestCase):
         self.put("extensions/io.github.bioinfornatics.agent-plugins.goose/hooks.json", "{}")
         self.assertNotEqual(self.run_tool().returncode, 0)
 
+    def test_shared_host_command_is_the_only_extra_form_accepted(self):
+        root = chr(36) + "{PLUGIN_ROOT:-" + chr(36) + "{CLAUDE_PLUGIN_ROOT}}/scripts/observe.py"
+        def hook(command):
+            self.put("hooks/hooks.json", json.dumps({"hooks": {"Stop": [{"hooks": [{
+                "type": "command", "command": command, "timeout": 3}]}]}}))
+        hook('python3 "' + root + '" || true')
+        result = self.run_tool()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("scripts/observe.py", [e["path"] for e in json.loads(result.stdout)["files"]])
+        for command in ('python3 "' + root + '" || false', 'python3 "' + root + '" ; true',
+                        'python3 "' + root + '" "||" "true"',
+                        "python3 '" + root + "' || true",
+                        'python3 "' + root + '" || true || rm -rf x',
+                        'python3 "' + chr(36) + '{CLAUDE_PLUGIN_ROOT}/scripts/observe.py" || true',
+                        'python3 "' + chr(36) + '{PLUGIN_ROOT:-/tmp}/scripts/observe.py" || true'):
+            with self.subTest(command=command):
+                hook(command)
+                self.assertNotEqual(self.run_tool().returncode, 0)
+
     def test_nested_excluded_path_components_never_enter_inventory(self):
         for forbidden in ("evals", "AGENTS.md", "__pycache__", "evidence", "research", "integration"):
             self.put("skills/review/assets/" + forbidden + "/private.txt", "private")

@@ -85,6 +85,56 @@ class ProductionProjection(unittest.TestCase):
         self.assertNotIn("contents: write", workflow.read_text())
         self.assertEqual(self.call("verify").returncode, 0)
 
+    def test_claude_code_manifests_are_generated_and_required(self):
+        self.assertEqual(self.call("project").returncode, 0)
+        source = json.loads((ROOT / "plugin.json").read_text())
+        claude = json.loads((self.out / ".claude-plugin/plugin.json").read_text())
+        self.assertEqual(claude, {"name": source["name"], "version": source["version"],
+                                  "description": source["description"]})
+        market = json.loads((self.out / ".claude-plugin/marketplace.json").read_text())
+        self.assertEqual(market["name"], source["name"])
+        self.assertEqual(market["plugins"], [{"name": source["name"], "source": "./",
+                                              "version": source["version"],
+                                              "description": source["description"]}])
+        self.assertIsInstance(market["owner"]["name"], str)
+        self.assertEqual(market["metadata"], {"description": source["description"]})
+        hooks = json.loads((self.out / "hooks/hooks.json").read_text())["hooks"]
+        for rules in hooks.values():
+            for rule in rules:
+                for action in rule["hooks"]:
+                    self.assertIn("/scripts/observe.pyz\" || true", action["command"])
+        self.assertEqual(self.call("verify").returncode, 0)
+        for name in ("plugin.json", "marketplace.json"):
+            with self.subTest(missing=name):
+                path = self.out / ".claude-plugin" / name
+                data = path.read_bytes()
+                path.unlink()
+                self.assertNotEqual(self.call("verify").returncode, 0)
+                path.write_bytes(data)
+        self.assertEqual(self.call("smoke").returncode, 0)
+
+    def test_smoke_requires_the_claude_payload_to_be_observed(self):
+        import importlib.util, io, zipfile
+        self.assertEqual(self.call("project").returncode, 0)
+        # A handler that ignores hook_event_name, inside a consistent receipt, so that
+        # only smoke can tell the difference.
+        source = (ROOT / "scripts/observe.py").read_bytes()
+        reading = b'payload.get("event", payload.get("hook_event_name"))'
+        self.assertEqual(source.count(reading), 1)
+        old = source.replace(reading, b'payload.get("event")')
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as archive:
+            archive.writestr("__main__.py", old)
+        (self.out / "scripts/observe.pyz").write_bytes(buf.getvalue())
+        spec = importlib.util.spec_from_file_location("production", CLI)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        receipt = json.loads((self.out / "distribution.json").read_text())
+        receipt["files"] = module.records(self.out)
+        (self.out / "distribution.json").write_bytes(module.encode(receipt))
+        self.assertEqual(self.call("verify").returncode, 0)
+        self.assertNotEqual(self.call("smoke").returncode, 0)
+
     def test_unsafe_destination_is_rejected_before_write(self):
         target = Path(self.temp.name) / "target"
         target.mkdir()

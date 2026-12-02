@@ -1,0 +1,41 @@
+## closed tasks
+N/A : `58h` reste ouverte.
+
+## explanation
+**Résultats** (grader indépendant, 3 répétitions par cas) :
+
+| Mesure                 | Skills candidates | Skills develop | Sans skill |
+|------------------------|-------------------|----------------|------------|
+| Cas 104 à 107          | 63/63             | 54/63          | 50/63      |
+| Les 7 cas              | 104/104           | n/a            | 99/111     |
+| Cas réservés 108 à 110 | 100 %             | 96 %           | 100 %      |
+**Ce que montrent ces chiffres :**
+- **Le gain mesurable est au plan et à la rédaction des tickets.** Sans skill, l'agent ne dit pas quel résultat sert la demande, ne donne pas d'oracle indépendant à chaque critère, présente des cibles comme si elles étaient approuvées et commence à implémenter sans approbation. La version candidate fait tout cela à 100 %.
+- **À l'implémentation, le modèle de base le fait déjà.** Il remet en cause un diagnostic erroné en mesurant d'abord, et il signale un fichier de référence généré par le code lui-même. Aucun cas d'implémentation ne permet donc de départager les versions : c'est le constat bloquant du Judge. La version candidate corrige cependant un défaut de develop, qui bloquait tout le ticket sur le cas 107 (6 échecs sur 18).
+- **Coût :** le plan coûte autant ou moins que develop (104 : 194k contre 256k tokens ; 110 : 98k contre 123k). L'implémentation coûte plus cher sur 106 (342k contre 202k) et 107 (399k contre 99k, mais develop échouait sur 107). Une tentative pour réduire ce coût n'a pas tenu son seuil ; je l'ai annulée par `git revert`.
+- **Vérifications :** 455 tests OK, inventaire du payload OK, tests du site OK, build du site OK en EN et en FR, les 8 copies de la référence identiques.
+
+**Limites :**
+- 3 répétitions par cas seulement.
+- Une note de grader est restée en échec technique après sa relance.
+- La collecte de session était indisponible pour les essais plan avec skill.
+- Les constats non bloquants du Judge sont tous traités : orthographe US, lien conditionnel dans le plan, tension entre l'oracle du ledger et le renvoi au Plan, cas réservés.
+
+```yaml
+state:
+  task: agentic-devlopment-58h
+  candidate: 964d835 (feature/58h-depth-pass, draft PR #63)
+  verdict: needs-correction (Judge 20261201_15); attempt 3 failed its pre-registered rule
+  correction_budget: 3/3 used
+  immediate_action: owner decision on AMB-6
+  conditional_next_phase: judge (re-run on 964d835) -> merge -> release 0.10.0
+```
+
+Prompt de reprise : « Reprends agentic-devlopment-58h avec ma décision sur AMB-6 : [A/B/C]. »
+
+**Votre décision sur AMB-6.** C'est un critère que j'ai moi-même fixé, et je ne peux pas l'assouplir seul. Trois options :
+- **A (ma recommandation) :** AMB-6 devient « gain mesuré au plan et à la rédaction des tickets, sans régression de qualité à l'implémentation, coût d'implémentation signalé comme limite ». Je relance alors le Judge, puis je fusionne et j'enchaîne sur la 0.10.0.
+- **B :** retirer le paragraphe d'Implement pour économiser des tokens. Il faudrait une nouvelle mesure et un nouveau budget, et vous aviez demandé la passe au traitement du ticket.
+- **C :** m'accorder un nouveau budget de correction pour chercher un cas d'implémentation qui départage les versions.
+---
+decision : A

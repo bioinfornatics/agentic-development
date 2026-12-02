@@ -1,7 +1,7 @@
-# Readable and restartable task tickets v1.5.0
+# Readable and restartable task tickets v1.6.0
 
 Contract ID: agentic-development/ticket-authoring
-Contract version: 1.5.0
+Contract version: 1.6.0
 
 Apply before creating or repairing task descriptions or acceptance criteria in any
 agreed tracker; apply the Beads bridge when relevant. This is authoring guidance,
@@ -10,6 +10,7 @@ not an enforcement engine or permission to mutate tickets.
 ## Contents
 
 - [Author and verify](#author-and-verify)
+- [Depth pass](#depth-pass)
 - [Concrete execution frontier](#concrete-execution-frontier)
 - [Consolidate updates](#consolidate-updates-do-not-append-competing-specifications)
 - [Readability gate](#readability-gate-before-writing-and-after-readback)
@@ -47,6 +48,8 @@ not an enforcement engine or permission to mutate tickets.
    with one observable outcome and relevant error/boundary cases. For non-behavioral
    tasks use a verifiable Deliverable/Check instead of fabricated user behavior.
    Define applicable NFR metric/approved target/unit/workload/environment/method.
+   Before fixing purpose and criteria, apply the [depth pass](#depth-pass) at the
+   ticket's level.
 6. Record blocking questions as Decision / owner / readiness impact, with the next
    resolution action. Mark unknown owners/inputs explicitly. Resolve decision-critical
    gaps before readiness; block the affected work, not unrelated permitted work.
@@ -75,6 +78,37 @@ not an enforcement engine or permission to mutate tickets.
    need current scoped authority. Do not bulk-rewrite unrelated tickets or close parents.
 8. Read back the rendered ticket and fields after authorized writes. Use the
    readiness checklist below. Readiness does not establish acceptance or closure.
+
+## Depth pass
+
+Ambition widens what is proposed and deepens how approved work is done; it never
+widens what is executed without current approval. Apply this pass when drafting a
+specification, when authoring any epic, user story or task, and when starting an
+approved ticket, with its acceptance criteria as the measure. Answer only the
+questions that apply; skip one with a short reason rather than padding the ticket.
+
+| Lever | Question | Where the answer goes |
+|---|---|---|
+| Altitude | What outcome does this request serve beyond itself, and what would keep it true without repeated requests? | Why and expected outcome; a higher-altitude option or durable instrument (reproduction, logs, version-to-commit mapping) as a labeled proposal |
+| Range | What is the deliverable as verbs (what it must let people or systems do), and which neighboring fields' methods change the result (security, accessibility, operations, data, writing)? | Scope or checks when inside scope; otherwise a labeled proposal |
+| Depth: method | What would a leading practitioner do here that the request does not ask, with which methods and instruments? | Approach and verification |
+| Depth: raw material | Which rawest material would they start from instead of summaries: logs, data, transcripts, actual code and behavior? | Reading references and technical starting point |
+| Depth: challenge | Which belief stated in the request is decision-critical and can be reproduced from that material? | Hypothesis with its deciding probe |
+| Depth: oracle | What, other than the implementer or requester, will show the result is right: an executable check, real data, an independent judge? | The check of each criterion; a criterion without such an oracle is not ready |
+| Depth: stretch | Which target would a leading practitioner aim for? | A stretch target labeled proposed beside the requested one |
+
+An epic weighs altitude and durable instruments; a user story weighs range and the
+job in verbs; a task weighs methods, raw material and oracle. Then write the
+specification, ticket or first check to ask for exactly that depth, not a bigger scope.
+
+- Use fields for their methods, not as personas: do what a security reviewer does to
+  test the change instead of writing like one. No role play.
+- An answer that would widen scope is a labeled proposal for the approver (the
+  approval question or a follow-up ticket under current authority), not new work.
+  Inside approved scope, prefer the deeper method when it fits the agreed budget.
+- Do not call a target infeasible without a failed deciding probe; state what was tried.
+- The pass grants no permission, invents no target, owner or approval, and adds no
+  section when nothing applies.
 
 ## Concrete execution frontier
 
@@ -302,6 +336,8 @@ capabilities into a read-only/preservation result.
       current or explicitly unverified, and identifies where to start.
 - [ ] Title/outcome and task size are coherent; bug facts/reproduction are separated
       from hypotheses when applicable.
+- [ ] The depth pass was applied at the ticket's level: each criterion's oracle is
+      independent of implementer and requester, and wider ideas are labeled proposals.
 - [ ] Criterion IDs/sources map to independent checks; relevant errors/boundaries
       and approved NFR definitions are present, without implementation-only acceptance.
 - [ ] File/asset map separates inspected inputs, proposed outputs, modifications,

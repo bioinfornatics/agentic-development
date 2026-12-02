@@ -30,7 +30,8 @@ unless the user explicitly asks for grill mode below.
 ## Grill mode
 
 Grill mode is the same procedure run to exhaustion. Use it only when the user asks
-to grill or stress-test a plan, design or idea; ordinary research keeps the
+to grill or stress-test a plan, design or idea, including by accepting Plan's grill
+offer at specification approval; ordinary research keeps the
 default. Only these settings differ:
 
 | Setting | Default | Grill mode |

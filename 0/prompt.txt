@@ -1,0 +1,1 @@
+Publie la release GitHub v0.10.0 pour main 842607b, lance Pages et fais le snapshot Beads: oui tous

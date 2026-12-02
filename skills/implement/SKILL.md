@@ -109,6 +109,17 @@ This is an agent instruction, not a runtime cache.
    action-specific Git authorization before creation/switch. Non-Git work can
    proceed on authorized files with branch marked not applicable.
 
+   Before the first check, run the depth pass against the ticket's acceptance
+   criteria, which are its measure (the ticket authoring reference defines the pass;
+   this summary suffices): for each criterion name the method and instrument a leading
+   practitioner would use to meet and verify it, start from the rawest inputs (actual
+   data, logs, code and behavior, not the ticket's summary) and confirm its oracle is
+   independent of you and the requester; otherwise derive one from the requirement and
+   record it in the change ledger; failing that, measure without certifying and return that criterion to Plan while the others proceed.
+   Deepen methods and evidence inside the approved scope; record ideas beyond it as
+   follow-up proposals, not changes. Use fields for their methods, not as personas.
+   Do not call a criterion infeasible without a failed deciding probe.
+
    Select one requirement-derived behavior test at an approved public seam; use
    independent expected values and establish an observed red before the production change.
    Confirm the red fails on the expected assertion for the missing behavior, not on a

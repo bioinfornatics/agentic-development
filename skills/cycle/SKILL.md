@@ -32,6 +32,35 @@ its reason, reused evidence and required gates. A missing mandatory prerequisite
 blocks the action, not permission to pretend the phase passed. A result summary
 alone is not acceptance. Repeated failures or an exhausted budget require a stop.
 
+### Small bounded change
+
+Use this path instead of the workflow below when the request is a small bounded
+change: edits confined to one source file and its tests, with no tracker write,
+commit, push, handoff, judgment or session end requested. For edits inside that
+scope the rules below stand in for the shared contracts: read no reference unless
+an action it governs arises outside that scope. This path grants no permission.
+
+1. Inspect the relevant files and working tree without mutation; this inspection is
+   its research. Preserve changes you did not make.
+2. Decide routine choices yourself when an experienced specialist could decide reliably
+   from the context, sources and established practice; among valid reversible options
+   choose the one that best serves the user's goal, and state an assumption that
+   materially affects the result. Ask only when information or a preference
+   only the user holds would materially change the outcome, or when authorization is required;
+   ask the most focused question and continue work that does not depend on the answer.
+3. Name the check that proves the change; that check is its plan. Write or reuse it and
+   observe it fail, make the minimal change, then observe it pass.
+4. Reply briefly in the user's language: goal, result, changed paths, the check command
+   and its result, limits, and next action or an explicit stop. Test and Judge do not
+   run on this path, so call the result verified by its check, not accepted. No
+   five-section report, cycle visual or state card. No Beads notice on this path.
+
+Leave this path for the workflow below as soon as the scope grows beyond one source
+file and its tests, a governed action arises (commit, tracker write, handoff,
+judgment, release), the files to edit already hold changes you did not make, the
+change is security-sensitive, checks unrelated to the change already fail, the
+repository's instructions require task tracking, or a check still fails after one correction.
+
 ## Workflow
 
 A phase report is the result of this Skill, not a file to find before execution.
@@ -93,7 +122,8 @@ This is an agent instruction, not a runtime cache.
    retain task ownership, readback and phase gates;
    evaluate commit suitability after each confirmed closure without inferring Git authority.
 
-   If the repository has no Beads workspace (Beads not adopted), say once per session that
+   If the repository has no Beads workspace (Beads not adopted) and the objective needs task
+   tracking across several tasks or sessions, say once per session that
    agentic-development works better with Beads (`bd`): https://github.com/gastownhall/beads.
    This notice does not block work; never install, initialize or configure Beads for it, and
    agree another tracking approach with the user. If a Beads workspace exists but `bd` is missing
@@ -151,24 +181,11 @@ This is an agent instruction, not a runtime cache.
       check or exact-candidate proof under candidate identity; compare exact inputs
       before proof reuse. Treat old evidence as stale if related files or environment changed.
 
-   Treat roadmap outcomes, epic capabilities, user-story behavior and executable tasks
-   as different levels. Keep distant work coarse and detail the ready frontier only.
-   Keep exactly one active epic across runs and sessions; an epic may need several runs.
-   Pull work only from its descendants (`bd ready --parent <epic>`). Switch the active
-   epic only on an explicit user decision, never because another epic has ready work.
-   Work in progress is the active batch: only its tasks are claimed or in_progress.
-   The coordinator owns the batch and each worker owns one task, not one phase or commit.
-   Give each task one primary deliverable and its exit criteria; each action or contribution
-   must serve it or follow an explicit authorized objective switch. Do not start
-   several tasks sequentially and leave them in progress: multiple active tasks
-   require actual active workers with distinct assignments, not intended delegation.
-   Distinguish planned/selected work, verified claims and observed execution in the
-   existing tracker/checkpoint; a claim alone proves neither a running delegate nor
-   permission. Keep contributions under their batch task unless independently resumable
-   outcomes require separate authorized tickets; no ticket per file or phase.
-   Before writes, verify that the task ID leads to goal, requirement, scope, dependencies,
-   checks and restart context. In Beads, parents express hierarchy, blocking edges express
-   prerequisites; claim is not a file lock. Repair missing task context, not a second tracker.
+   When working the active epic in batches, claiming batch tasks, switching the
+   active epic, delegating to workers or using integration-branch batch mode, read
+   [batch coordination](references/batch-coordination.md) before choosing, claiming
+   or dispatching work. Keep exactly one active epic; switch it only on an
+   explicit user decision.
 
    When only the epic review task of the active epic remains, route it to Judge in
    epic-review mode with the epic brief, criteria, epic diff and verification results.
@@ -202,44 +219,8 @@ This is an agent instruction, not a runtime cache.
    trade-offs. A branch covers a US or slice, not necessarily a single task.
 
    Use delegation only if available and useful, subject to required isolation or
-   independence. Coordinator baseline verification and bounded questions from
-   sufficient available sources need no worker; deeper Research investigations
-   follow that phase's dispatch policy. Form the batch from all ready, unblocked,
-   mutually independent tasks of the active epic. Bound it only by the host's subagent
-   concurrency limit, never by a plugin cap. Dispatch one subagent per task with disjoint
-   writable paths; use an approved worktree only when tasks would collide, with current authority. For useful independent contributions with
-   ready inputs, available capability and exclusive writable paths, launch the ready
-   workers before awaiting their results. Record the dependency, capability, isolation
-   or proportionality reason when serialization is necessary; do not manufacture
-   parallelism by adding trivial work or splitting one coherent outcome.
-   Record actual invocation handles/worker identifiers and observed status separately
-   from proposed assignments; unavailable lifecycle evidence remains unknown, never
-   simulated. One coordinator updates each issue; workers return evidence unless a
-   distinct, currently authorized tracker responsibility was explicitly assigned.
-   Give each worker the objective,
-   acceptance criteria, contract, approved scope, input artifacts and exclusive
-   writable paths, as pointers to where they are saved; copy an item only when it
-   has no saved locator. Workers cannot coordinate implicitly. Parallel writers must
-   never share a file. Workers return result, exact changes, evidence, limitations
-   and next action; the coordinator integrates these, not their unsupported claims.
-   Name each contribution's required output and integration/join responsibility;
-   do not write a live worker's owned paths or begin work depending on its return.
-   Typical pointers, not copies: the task ID and, when saved, the research report,
-   specification and relevant commits; start each worker in a fresh context.
-
-   Integration-branch batch mode is optional and used only when the user requests
-   it or approves it for this epic; the default above stays non-mutating. It needs
-   current scoped authority for each Git action: creating the integration branch,
-   one worktree and branch per worker based on it, each worker commit, each merge
-   or rebase that brings the integration tip into a worker branch, merging each
-   finished worker into the integration branch, and removing each worktree. Each
-   worker confirms its base, implements its one task test-first and, when authorized,
-   brings in the current integration tip before returning. Merge finished work one
-   worker at a time, then dispatch any tasks that the merge made ready. The
-   integration branch is the candidate for Test and Judge. Never merge it into
-   the target branch or any protected branch, push it, or remove a worktree without
-   that action's own authority. A missing grant stops only the affected action and
-   falls back to the default.
+   independence. Before dispatching workers or using integration-branch batch mode,
+   apply the batch coordination reference named in step 2, reading it first if needed.
 
    Before Judge, freeze the candidate, checklist and evidence index; recommend a
    fresh context and prepare the handoff. Do not auto-commit before accepted closure. If no independent
@@ -254,17 +235,8 @@ This is an agent instruction, not a runtime cache.
 
 4. [ ] **Integrate observations and bound corrections**
 
-   Verify applicable worker completion status, exact changes, candidate/evidence identity
-   and result locator before integration. Reconcile conflicts; failed or partial results
-   remain provisional, not accepted gates. Preserve valid proof and expose invalidated
-   evidence; source-only checks remain static.
-   Before dependent edits, checks or dispatch, join and verify the required worker
-   contributions, candidate identity and integration compatibility. A required live,
-   failed or incomplete worker leaves that dependent action pending; independent
-   authorized batch tasks may continue. Partial returns are not accepted inputs. Record
-   remaining worker dispositions rather than assuming completion or cancellation.
-   Do not pull or claim tasks outside the active batch until every batch task is
-   closed or released with a named blocker.
+   Before integrating worker results, apply the batch coordination reference's worker
+   integration rules; failed or partial results remain provisional, not accepted gates.
 
    Default to at most three correction attempts for the same slice unless the user
    sets another budget. After repeated failures, changed scope, exhausted budget,

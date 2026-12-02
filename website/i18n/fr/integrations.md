@@ -68,12 +68,13 @@ Vérifiez sa configuration et son intégration avec l'agent. Ne signalez que les
 et checkpoints réellement observés ; s'il est indisponible, expliquez pourquoi.
 N'inventez pas un lien avec un commit et n'ajoutez pas de faux trailer.
 
-## Hooks Goose : observer les événements
+## Hooks Goose et Claude Code : observer les événements
 
-Les hooks exécutent des scripts locaux. Relisez la documentation Goose et testez
+Les hooks exécutent des scripts locaux. Relisez la documentation de l'hôte et testez
 la version réellement utilisée, sans déduire sa compatibilité du standard.
 Le plugin regroupe ses règles dans **hooks/hooks.json** et leur handler dans
-**scripts/observe.py**, avec ses Skills. Aucun adaptateur ni second manifeste.
+**scripts/observe.py**, avec ses Skills. Goose et Claude Code lisent les mêmes
+règles ; aucun hook ne peut bloquer l'un ou l'autre. Aucun adaptateur ni second jeu de règles.
 L'observateur ne modifie ni Git, ni Beads, ni Entire. Il observe les événements et
 la structure des bilans sans juger leur contenu. Le source n'est pas une installation.
 Avant activation, examinez scripts, dépendances, confidentialité et configuration ;
@@ -82,7 +83,7 @@ consultez le [guide des hooks](../../../hooks/README.md).
 Ne confondez pas un hook d'observation avec une protection de sécurité, une
 acceptation indépendante ou un lanceur automatique de sessions.
 
-Référence : [documentation officielle Goose des hooks](https://goose-docs.ai/docs/guides/context-engineering/hooks).
+Références : [hooks Goose](https://goose-docs.ai/docs/guides/context-engineering/hooks), [hooks Claude Code](https://code.claude.com/docs/fr/hooks).
 
 ## Évaluer un commit après la clôture d'une tâche
 

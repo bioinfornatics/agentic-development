@@ -1,12 +1,25 @@
 """Public stdin/stderr behavior tests; not an LLM or installed-hook acceptance suite."""
+import hashlib
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDLER = ROOT / "scripts/observe.py"
+CLAUDE_ROOT = chr(36) + "{CLAUDE_PLUGIN_ROOT}"
+# One command for both hosts: Goose sets PLUGIN_ROOT for sh -c, Claude Code replaces
+# the literal CLAUDE_PLUGIN_ROOT placeholder; "|| true" keeps any failure non-blocking.
+COMMAND = ('python3 "' + chr(36) + "{PLUGIN_ROOT:-" + CLAUDE_ROOT + '}/scripts/observe.py" || true')
+CLAUDE_TOOLS = {"Bash": "shell", "Write": "write", "Edit": "edit", "MultiEdit": "edit",
+                "NotebookEdit": "edit"}
+
+
+def invoke_ref(value):
+    return hashlib.sha256(value.encode()).hexdigest()
 
 
 def invoke(value):
@@ -208,13 +221,71 @@ class GooseObserverBehavior(unittest.TestCase):
         hooks = json.loads((root / "hooks/hooks.json").read_text())["hooks"]
         self.assertNotIn("PreToolUse", hooks)
         self.assertEqual(set(hooks), {"SessionStart", "SessionEnd", "Stop", "AfterFileEdit",
-                                    "AfterShellExecution", "PostToolUseFailure", "PreToolUseResult"})
+                                    "AfterShellExecution", "PostToolUseFailure", "PreToolUseResult",
+                                    "PostToolUse"})
         for rules in hooks.values():
             for rule in rules:
                 for action in rule["hooks"]:
                     self.assertEqual(action["timeout"], 3)
                     self.assertEqual(action["type"], "command")
                     self.assertNotIn("on_failure", action)
+                    self.assertEqual(action["command"], COMMAND)
+
+    def test_claude_code_tool_names_match_exactly(self):
+        hooks = json.loads((ROOT / "hooks/hooks.json").read_text())["hooks"]
+        for event in ("PostToolUse", "PostToolUseFailure", "PreToolUseResult"):
+            for name in CLAUDE_TOOLS:
+                with self.subTest(event=event, name=name):
+                    self.assertTrue(any(re.search(rule["matcher"], name) for rule in hooks[event]))
+            for name in ("Read", "Bashful", "xBash", "WebFetch", "mcp__x__Bash"):
+                with self.subTest(event=event, name=name):
+                    self.assertFalse(any(re.search(rule["matcher"], name) for rule in hooks[event]))
+        for name in ("shell", "developer__edit"):
+            self.assertFalse(any(re.search(rule["matcher"], name) for rule in hooks["PostToolUse"]))
+
+    def test_claude_code_payloads_are_observed_like_goose_payloads(self):
+        for name, canonical in CLAUDE_TOOLS.items():
+            for event in ("PostToolUse", "PostToolUseFailure"):
+                with self.subTest(event=event, name=name):
+                    record = self.read_record(invoke({"hook_event_name": event, "session_id": "s1",
+                                                      "tool_name": name, "tool_use_id": "toolu_1",
+                                                      "tool_input": {"command": "private"}}))
+                    self.assertEqual(record["status"], "observed")
+                    self.assertEqual(record["event"], event)
+                    self.assertEqual(record["tool"], canonical)
+                    self.assertEqual(record["call_ref"], invoke_ref("toolu_1"))
+        text = "\n".join(["## current goal {step: test}", "## roadmap position",
+                          "## modified files", "## closed tasks", "## explanation"])
+        record = self.read_record(invoke({"hook_event_name": "Stop", "last_assistant_message": text}))
+        self.assertEqual(record["report_shape"], "complete")
+        record = self.read_record(invoke({"event": "SessionEnd", "hook_event_name": "Stop"}))
+        self.assertEqual(record["event"], "SessionEnd")
+        record = self.read_record(invoke({"hook_event_name": "UserPromptSubmit", "prompt": "private"}))
+        self.assertEqual(record["status"], "ignored")
+
+    def test_hooks_never_block_either_host(self):
+        hooks = json.loads((ROOT / "hooks/hooks.json").read_text())["hooks"]
+        command = hooks["Stop"][0]["hooks"][0]["command"]
+        env = {key: value for key, value in os.environ.items()
+               if key not in ("PLUGIN_ROOT", "CLAUDE_PLUGIN_ROOT")}
+        payload = json.dumps({"hook_event_name": "Stop", "event": "Stop"}).encode()
+        with tempfile.TemporaryDirectory() as empty:
+            cases = {
+                # Goose: PLUGIN_ROOT in the environment, the command run by sh -c.
+                "goose": (command, {**env, "PLUGIN_ROOT": str(ROOT)}, True),
+                "goose-missing-handler": (command, {**env, "PLUGIN_ROOT": empty}, False),
+                # Claude Code: the literal placeholder replaced in the command text.
+                "claude": (command.replace(CLAUDE_ROOT, str(ROOT)), env, True),
+                "claude-missing-handler": (command.replace(CLAUDE_ROOT, empty), env, False),
+                "no-root": (command, env, False),
+            }
+            for name, (text, environment, observed) in cases.items():
+                with self.subTest(host=name):
+                    result = subprocess.run(["sh", "-c", text], input=payload, env=environment,
+                                            capture_output=True, timeout=5)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout, b"")
+                    self.assertEqual(b"goose-observer" in result.stderr, observed, result.stderr)
 
 
 if __name__ == "__main__":

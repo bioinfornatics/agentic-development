@@ -85,6 +85,34 @@ class ProductionProjection(unittest.TestCase):
         self.assertNotIn("contents: write", workflow.read_text())
         self.assertEqual(self.call("verify").returncode, 0)
 
+    def test_claude_code_manifests_are_generated_and_required(self):
+        self.assertEqual(self.call("project").returncode, 0)
+        source = json.loads((ROOT / "plugin.json").read_text())
+        claude = json.loads((self.out / ".claude-plugin/plugin.json").read_text())
+        self.assertEqual(claude, {"name": source["name"], "version": source["version"],
+                                  "description": source["description"]})
+        market = json.loads((self.out / ".claude-plugin/marketplace.json").read_text())
+        self.assertEqual(market["name"], source["name"])
+        self.assertEqual(market["plugins"], [{"name": source["name"], "source": "./",
+                                              "version": source["version"],
+                                              "description": source["description"]}])
+        self.assertIsInstance(market["owner"]["name"], str)
+        self.assertEqual(market["metadata"], {"description": source["description"]})
+        hooks = json.loads((self.out / "hooks/hooks.json").read_text())["hooks"]
+        for rules in hooks.values():
+            for rule in rules:
+                for action in rule["hooks"]:
+                    self.assertIn("/scripts/observe.pyz\" || true", action["command"])
+        self.assertEqual(self.call("verify").returncode, 0)
+        for name in ("plugin.json", "marketplace.json"):
+            with self.subTest(missing=name):
+                path = self.out / ".claude-plugin" / name
+                data = path.read_bytes()
+                path.unlink()
+                self.assertNotEqual(self.call("verify").returncode, 0)
+                path.write_bytes(data)
+        self.assertEqual(self.call("smoke").returncode, 0)
+
     def test_unsafe_destination_is_rejected_before_write(self):
         target = Path(self.temp.name) / "target"
         target.mkdir()

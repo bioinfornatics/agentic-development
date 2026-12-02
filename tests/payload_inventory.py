@@ -176,7 +176,13 @@ def inventory(root):
                         tokens = shlex.split(command)
                     except ValueError:
                         raise InventoryError("invalid-command") from None
-                    prefix = chr(36) + "{PLUGIN_ROOT}/"
+                    # Goose's root, or the shared form for both hosts: Goose's PLUGIN_ROOT,
+                    # else Claude Code's placeholder, and "|| true" so a failure never blocks.
+                    shared = chr(36) + "{PLUGIN_ROOT:-" + chr(36) + "{CLAUDE_PLUGIN_ROOT}}/"
+                    if len(tokens) == 4 and tokens[2:] == ["||", "true"]:
+                        prefix, tokens = shared, tokens[:2]
+                    else:
+                        prefix = chr(36) + "{PLUGIN_ROOT}/"
                     local = [token[len(prefix):] for token in tokens if token.startswith(prefix)]
                     # Accept the one known Python handler seam, not arbitrary shell,
                     # flags, secondary resources or executable expressions.

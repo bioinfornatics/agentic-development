@@ -30,7 +30,8 @@ def probe(binary, source, output, fault=None):
     for rules in config["hooks"].values():
         for rule in rules:
             for action in rule["hooks"]:
-                action["command"] += ' 2>> "' + str(observed) + '"'
+                # Group first: the shared command ends with "|| true".
+                action["command"] = "{ " + action["command"] + '; } 2>> "' + str(observed) + '"'
     (plugin / "hooks/hooks.json").write_text(json.dumps(config))
     if fault:
         # Add a failing observation action, never a policy or changed handler.
@@ -141,6 +142,7 @@ def probe(binary, source, output, fault=None):
             (work / "fixture.txt").read_text() == "second" and
             (work / "shell-marker.txt").exists(),
         "session_end_observed": counts["SessionEnd"] >= 1,
+        "claude_only_rules_inert": counts["PostToolUse"] == 0,
     }
     diagnostics = []
     for log in (root / "runtime").glob("state/logs/cli/**/*.log"):

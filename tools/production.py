@@ -17,6 +17,9 @@ DEVELOPMENT_COMPONENTS = frozenset(("AGENTS.md", "evals", "evaluations", "tests"
     "__pycache__", "evidence", "research", "integration", "evaluation-fixtures",
     "conformance-fixtures", "fixtures"))
 DEVELOPMENT_FILES = frozenset(("materialize-fixtures.mjs", "synthetic-sessions.json"))
+# Claude Code reads .claude-plugin/; the marketplace at the root lets it install this
+# repository's main branch directly. The owner is the GitHub account that hosts it.
+MARKETPLACE_OWNER = "bioinfornatics"
 
 
 def plain(path):
@@ -108,6 +111,11 @@ def build(output, committed=False):
     plugin = json.loads(contents["plugin.json"])
     plugin.setdefault("extensions", {})["io.github.bioinfornatics.agentic-development.runtime"] = runtime_extension
     contents["plugin.json"] = encode(plugin)
+    claude = {key: plugin[key] for key in ("name", "version", "description")}
+    contents[".claude-plugin/plugin.json"] = encode(claude)
+    contents[".claude-plugin/marketplace.json"] = encode({"name": plugin["name"],
+        "owner": {"name": MARKETPLACE_OWNER}, "metadata": {"description": plugin["description"]},
+        "plugins": [{**claude, "source": "./"}]})
     workflow = plain(ROOT / ".github/workflows/production-checks.yml").read_bytes()
     if committed and workflow != subprocess.check_output([
             "git", "-C", str(ROOT), "show", source_head + ":.github/workflows/production-checks.yml"]):
@@ -146,7 +154,8 @@ def verify(output):
         raise ValueError("payload mismatch")
     paths = {entry["path"] for entry in receipt["files"]}
     required = {"plugin.json", "hooks/hooks.json", "scripts/observe.pyz", "README.md", "runtime.json",
-                ".github/workflows/production-checks.yml"}
+                ".github/workflows/production-checks.yml", ".claude-plugin/plugin.json",
+                ".claude-plugin/marketplace.json"}
     if not required <= paths:
         raise ValueError("missing runtime")
     for name in paths:
@@ -167,7 +176,8 @@ def verify(output):
 def smoke(output):
     verify(output)
     messages = [b'{"event":"SessionStart"}', b'not-json',
-                b'{"event":"Stop","last_assistant_message":"## step"}']
+                b'{"event":"Stop","last_assistant_message":"## step"}',
+                b'{"hook_event_name":"PostToolUse","tool_name":"Bash","tool_use_id":"t"}']
     env = {key: value for key, value in os.environ.items() if not key.startswith("PYTHON")}
     for data in messages:
         result = subprocess.run([sys.executable, "-I", str(plain(output) / "scripts/observe.pyz")],
